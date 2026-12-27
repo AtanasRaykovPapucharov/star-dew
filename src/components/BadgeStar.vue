@@ -8,5 +8,5 @@ defineProps({ on: Boolean })
 
 <style lang="scss">
 .bstar { path { fill: none; stroke: var(--line); stroke-width: 1.5; } circle { fill: var(--line); }
-  &.on { path { fill: var(--maura); stroke: var(--card); } path:nth-child(odd) { fill: var(--nada); } circle { fill: var(--sign); } } }
+  &.on { path { fill: var(--laura); stroke: var(--card); } path:nth-child(odd) { fill: var(--neda); } circle { fill: var(--sign); } } }
 </style>

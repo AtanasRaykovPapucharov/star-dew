@@ -102,7 +102,7 @@ export const HERBS = [
     name: t('Лайка', 'Chamomile'), folk: t('лайкучка, подрумиче, бяла рада', 'German chamomile'),
     clue: t('Бели езичета около жълт конус, който отвътре е кух.', 'White rays around a yellow cone that is hollow inside.'),
     look: t('Нишковидни листа и приятен мирис. Разрежеш ли кошничката, цветното легло е изпъкнало и кухо; при кучешката лайка е плътно и мирише неприятно.', 'Thread-like leaves and a pleasant scent. Cut the head: the base is domed and hollow; in stinking mayweed it is solid and smells bad.'),
-    habitat: t('Поляни и край пътища до 1000 м. На билото расте само в градината на Маура.', 'Fields and roadsides up to 1000 m. On the ridge it grows only in Maura’s garden.'),
+    habitat: t('Поляни и край пътища до 1000 м. На билото расте само в градината на Лаура.', 'Fields and roadsides up to 1000 m. On the ridge it grows only in Laura’s garden.'),
     part: t('Цветни кошнички', 'Flower heads'), season: t('Май – септември', 'May – September'),
     dry: t('На сянка, до 40 °C. Пази се до една година.', 'In shade, up to 40 °C. Keeps for a year.'),
     use: t('Успокоява корема и нервите, действа противовъзпалително. С нея се плакнат устата и гърлото.', 'Calms the stomach and nerves and soothes inflammation. Used to rinse mouth and throat.'),

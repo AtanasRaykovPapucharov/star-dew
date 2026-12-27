@@ -1,21 +1,21 @@
 const t = (bg, en) => ({ bg, en })
 
 export default {
-  // ───────────── 5 · НАДА ─────────────
+  // ───────────── 5 · НЕДА ─────────────
   c5a: {
     ch: 5, art: 'meadow', season: 'spring',
     text: t([
-      'Снегът си е тръгнал и е оставил вратата отворена. Камбанената ливада е жълта, бяла и мокра. Маура върви отпред с тояга, козата – отзад с мнение.',
+      'Снегът си е тръгнал и е оставил вратата отворена. Камбанената ливада е жълта, бяла и мокра. Лаура върви отпред с тояга, козата – отзад с мнение.',
       '„Една билка на излизане“, казвам на глас. „Режа, не скубя. Оставям повече, отколкото вземам.“',
       '„А ако не си сигурна?“',
       '„Значи не я познавам.“',
-      'Маура спира, оглежда се и сочи с тоягата нещо в тревата, после друго, после трето. „Покажи ми“, казва. Разбирам, че това е изпит. Косата ѝ е сива, но очите ѝ днес са по-скоро зелени.'
+      'Лаура спира, оглежда се и сочи с тоягата нещо в тревата, после друго, после трето. „Покажи ми“, казва. Разбирам, че това е изпит. Косата ѝ е сива, но очите ѝ днес са по-скоро зелени.'
     ], [
-      'The snow has gone and left the door open. Bell Meadow is yellow, white and wet. Maura walks ahead with a staff, the goat behind with an opinion.',
+      'The snow has gone and left the door open. Bell Meadow is yellow, white and wet. Laura walks ahead with a staff, the goat behind with an opinion.',
       '“One herb per outing,” I say aloud. “I cut, I don’t pull. I leave more than I take.”',
       '“And if you are not sure?”',
       '“Then I don’t know it.”',
-      'Maura stops, looks round and points her staff at something in the grass, then something else, then a third thing. “Show me,” she says. I realise this is an exam. Her hair is grey, but today her eyes are more like green.'
+      'Laura stops, looks round and points her staff at something in the grass, then something else, then a third thing. “Show me,” she says. I realise this is an exam. Her hair is grey, but today her eyes are more like green.'
     ]),
     trial: {
       name: t('Изпитанието на ливадата', 'The meadow trial'), skill: 'observe', pass: 3, ok: 'c5b', fail: 'c5c',
@@ -23,7 +23,7 @@ export default {
         { q: t('„Коя е игликата?“', '“Which is the cowslip?”'), o: [{ herb: 'dandelion' }, { herb: 'primrose' }, { herb: 'stjohn' }], a: 1, why: t('Сенник от цветчета, обърнати на една страна.', 'An umbel of flowers, all facing one way.') },
         { q: t('„С кой лист би покрила ужилено?“', '“Which leaf would you put on a sting?”'), o: [{ herb: 'plantain' }, { herb: 'nettle' }, { herb: 'autumncrocus' }], a: 0, why: t('Живовляк с дъговидни жилки. Копривата само ще добави.', 'Plantain, with arching veins. Nettle would only add to it.') },
         { q: t('„Кой лист пази росата като мънисто?“', '“Which leaf keeps the dew like a bead?”'), o: [{ herb: 'yarrow' }, { herb: 'dandelion' }, { herb: 'ladysmantle' }], a: 2, why: t('Шапичето. Прилича на разтворена пелерина.', 'Lady’s mantle. It looks like an opened cloak.') },
-        { q: t('„А кое от трите не пипаме?“', '“And which of the three do we leave alone?”'), o: [{ herb: 'autumncrocus' }, { herb: 'primrose' }, { herb: 'yarrow' }], a: 0, why: t('Мразовецът е силно отровен.', 'Autumn crocus is highly poisonous.') }
+        { q: t('„А кое от трите не пипаме?“', '“And which of the three do we leave alone?”'), o: [{ herb: 'autumncrocus' }, { herb: 'primrose' }, { herb: 'yarrow' }], a: 0, why: t('Мразовецът е силно отровен. Цъфти наесен, а сега, напролет, показва само листа.', 'Autumn crocus is highly poisonous. It flowers in autumn; now, in spring, it shows only leaves.') }
       ]
     }
   },
@@ -31,13 +31,13 @@ export default {
     ch: 5, art: 'meadow', season: 'spring',
     fx: { bond: 1, seeds: 1, herb: 'primrose' },
     text: t([
-      '„Не е зле“, казва Маура. На езика на Маура това е фойерверк.',
+      '„Не е зле“, казва Лаура. На езика на Лаура това е фойерверк.',
       'Клякаме до игликите. Край южния камък има дванайсет. Преброявам ги два пъти, защото ръцете ми искат всичките. Мама още кашля. Дванайсет са повече от шест.',
-      'Маура не казва нищо. Само гледа накъде лети една пчела.'
+      'Лаура не казва нищо. Само гледа накъде лети една пчела.'
     ], [
-      '“Not bad,” says Maura. In Maura’s language that is a firework.',
+      '“Not bad,” says Laura. In Laura’s language that is a firework.',
       'We crouch by the cowslips. There are twelve beside the southern stone. I count them twice, because my hands want them all. Mum is still coughing. Twelve is more than six.',
-      'Maura says nothing. She just watches where a bee is flying.'
+      'Laura says nothing. She just watches where a bee is flying.'
     ]),
     choices: [
       { t: t('Режа четири и оставям най-едрите', 'Cut four and leave the biggest'), roll: { skill: 'gather', dc: 7 }, ok: 'c5d', fail: 'c5e', fx: { bond: 1, xp: { gather: 1 } } },
@@ -48,11 +48,11 @@ export default {
     ch: 5, art: 'meadow', season: 'spring',
     fx: { herb: 'primrose', xp: { observe: 1 } },
     text: t([
-      'Бузите ми горят. Маура обаче сяда в мокрото до мен, без да се оплаква от коленете си. „Първото ми лято тук сварих на Томас чай от нещо, което мислех за мащерка“, казва. „Беше килимът на съседката. Парченце, искам да кажа. Вятърът го беше довял.“',
+      'Бузите ми горят. Лаура обаче сяда в мокрото до мен, без да се оплаква от коленете си. „Първото ми лято тук сварих на Томас чай от нещо, което мислех за мащерка“, казва. „Беше килимът на съседката. Парченце, искам да кажа. Вятърът го беше довял.“',
       'Показва ми пак, бавно. Лист, стъбло, мирис. Три белега за всяко растение. После намираме иглика – дванайсет стръка край южния камък.',
       '„Мама още кашля“, казвам. Ръцете ми искат всичките.'
     ], [
-      'My cheeks burn. But Maura sits down in the wet beside me without complaining about her knees. “My first summer here I brewed Thomas a tea from what I thought was thyme,” she says. “It was the neighbour’s carpet. A bit of it, I mean. The wind had brought it.”',
+      'My cheeks burn. But Laura sits down in the wet beside me without complaining about her knees. “My first summer here I brewed Thomas a tea from what I thought was thyme,” she says. “It was the neighbour’s carpet. A bit of it, I mean. The wind had brought it.”',
       'She shows me again, slowly. Leaf, stem, scent. Three marks for every plant. Then we find cowslips: twelve stems by the southern stone.',
       '“Mum is still coughing,” I say. My hands want them all.'
     ]),
@@ -67,12 +67,12 @@ export default {
     text: t([
       'Четири чисти среза. Осем иглики остават да си клюкарстват на южната страна. Слагам цветовете в кошницата рехаво, както се слага птица в гнездо.',
       '„Баба казва, че ако оставиш половината, планината те запомня“, обяснявам.',
-      '„Баба ти говори умно“, казва Маура. После добавя, като че ли между другото: „Как е тя?“',
+      '„Баба ти говори умно“, казва Лаура. После добавя, като че ли между другото: „Как е тя?“',
       '„Добре е“, отговарям. Много бързо. Намествам кърпата върху кошницата, макар че тя си стои както трябва.'
     ], [
       'Four clean cuts. Eight cowslips stay behind to gossip on the south side. I lay the flowers loosely in the basket, the way you put a bird back in its nest.',
       '“Baba says if you leave half, the mountain remembers you,” I explain.',
-      '“Your grandmother talks sense,” says Maura. Then adds, as if in passing: “How is she?”',
+      '“Your grandmother talks sense,” says Laura. Then adds, as if in passing: “How is she?”',
       '“She’s fine,” I answer. Very fast. I straighten the cloth on the basket, though it is already straight.'
     ]),
     choices: [{ t: t('Нещо шумоли зад нас', 'Something rustles behind us'), to: 'c5g' }]
@@ -81,13 +81,13 @@ export default {
     ch: 5, art: 'meadow', season: 'spring',
     text: t([
       'Първият срез е чист. При втория ножът се хлъзва и измъквам цялото растение с корена. То лежи в ръката ми и изглежда изненадано.',
-      '„Копай“, казва Маура. Копаем дупка с пръсти, връщаме корена, притискаме, поливаме от манерката. „Някои неща се хващат отново, ако не чакаш твърде дълго.“',
+      '„Копай“, казва Лаура. Копаем дупка с пръсти, връщаме корена, притискаме, поливаме от манерката. „Някои неща се хващат отново, ако не чакаш твърде дълго.“',
       'Не съм сигурна, че говори за игликата.',
       '„Как е баба ти?“, пита.',
       '„Добре е.“ Много бързо го казвам. Водата от манерката свършва.'
     ], [
       'The first cut is clean. On the second the knife slips and I pull up the whole plant, root and all. It lies in my hand looking surprised.',
-      '“Dig,” says Maura. We dig a hole with our fingers, put the root back, press it down, water it from the flask. “Some things take hold again if you do not wait too long.”',
+      '“Dig,” says Laura. We dig a hole with our fingers, put the root back, press it down, water it from the flask. “Some things take hold again if you do not wait too long.”',
       'I am not sure she is talking about the cowslip.',
       '“How is your grandmother?” she asks.',
       '“She’s fine.” I say it very fast. The water in the flask runs out.'
@@ -98,16 +98,16 @@ export default {
     ch: 5, art: 'meadow', season: 'spring',
     text: t([
       'Режа и дванайсетте. Кошницата е пълна, а мястото край камъка изглежда като уста без зъби.',
-      'Маура не ми се кара. Това е най-лошото. Само казва: „Догодина тук ще е зелено.“ И аз разбирам, че зелено значи без жълто.',
+      'Лаура не ми се кара. Това е най-лошото. Само казва: „Догодина тук ще е зелено.“ И аз разбирам, че зелено значи без жълто.',
       'Пчелата обикаля камъка. Веднъж. Два пъти. После отлита някъде, където никой не е минал преди нея.',
       '„Ще посея нови“, казвам с дрезгав глас. „Обещавам.“',
-      '„Това“, казва Маура, „ще го запомня.“'
+      '„Това“, казва Лаура, „ще го запомня.“'
     ], [
       'I cut all twelve. The basket is full, and the place by the stone looks like a mouth without teeth.',
-      'Maura doesn’t scold me. That is the worst part. She only says: “Next year this will be green.” And I understand that green means without yellow.',
+      'Laura doesn’t scold me. That is the worst part. She only says: “Next year this will be green.” And I understand that green means without yellow.',
       'The bee circles the stone. Once. Twice. Then it flies off somewhere no one has been before it.',
       '“I’ll sow new ones,” I say hoarsely. “I promise.”',
-      '“That,” says Maura, “I will remember.”'
+      '“That,” says Laura, “I will remember.”'
     ]),
     choices: [{ t: t('Нещо шумоли зад нас', 'Something rustles behind us'), to: 'c5g', fx: { flag: 'promise' } }]
   },
@@ -130,15 +130,15 @@ export default {
     ]
   },
 
-  // ───────────── 6 · МАУРА ─────────────
+  // ───────────── 6 · ЛАУРА ─────────────
   c6a: {
     ch: 6, art: 'loft', season: 'summer',
     text: t([
-      'До юни съботите се бяха разрастнали в сряди и петъци. Милена вече не кашляше. Нада знаеше да връзва китки, да говори с козата и да чупи стръкче до ухото си, за да чуе сухо ли е.',
+      'До юни съботите се бяха разраснали в сряди и петъци. Милена вече не кашляше. Неда знаеше да връзва китки, да говори с козата и да чупи стръкче до ухото си, за да чуе сухо ли е.',
       'Онзи петък рамките за сушене не стигнаха. „Ще намеря още!“, извика тя и хукна навътре, преди да съм казала, че няма.',
       'Чух как се отваря врата. Имам само една врата, която скърца така. Заключена е от девет години, но ключът виси до нея. Кой слага ключ до заключена врата? Човек, който се надява някой друг да я отвори.'
     ], [
-      'By June the Saturdays had spread into Wednesdays and Fridays. Milena no longer coughed. Nada had learned to tie bunches, talk to the goat and snap a stem beside her ear to hear whether it was dry.',
+      'By June the Saturdays had spread into Wednesdays and Fridays. Milena no longer coughed. Neda had learned to tie bunches, talk to the goat and snap a stem beside her ear to hear whether it was dry.',
       'That Friday we ran out of drying frames. “I’ll find more!” she called and dashed inside before I could say there were none.',
       'I heard a door open. I have only one door that creaks like that. It has been locked for nine years, but the key hangs beside it. Who hangs a key beside a locked door? Someone who hopes another person will open it.'
     ]),
@@ -184,13 +184,13 @@ export default {
     ch: 6, art: 'luka', season: 'summer',
     text: t([
       '„Лука и Томас. Синът ми и мъжът ми. Беше октомври. Слизаха към Кур с колата. На прохода имаше лед.“ Спрях. Всички си мислят, че това е трудната част.',
-      'Нада чакаше. Тя умее да чака така, че мълчанието да не натиска.',
-      '„Аз ги пратих“, казах. „Бяха ми свършили бурканите за мехлема. Казах: вземете ми десет буркана, ако минавате. Лука щеше да навърши четиринайсет след седмица. Заради десет буркана, Нада.“',
+      'Неда чакаше. Тя умее да чака така, че мълчанието да не натиска.',
+      '„Аз ги пратих“, казах. „Бяха ми свършили бурканите за мехлема. Казах: вземете ми десет буркана, ако минавате. Лука щеше да навърши четиринайсет след седмица. Заради десет буркана, Неда.“',
       'Не бях казвала това на никого. Нито на Бюлер, нито на свещеника. Момичето не рече „не сте виновна“. Всички го казват. Тя сложи глава на рамото ми и остана там, докато слънцето се премести от бюрото до вратата.'
     ], [
       '“Luka and Thomas. My son and my husband. It was October. They were driving down to Chur. There was ice on the pass.” I stopped. Everybody thinks that is the hard part.',
-      'Nada waited. She knows how to wait so that the silence does not press.',
-      '“I sent them,” I said. “I had run out of jars for the ointment. I said: get me ten jars if you are passing. Luka would have turned fourteen a week later. For ten jars, Nada.”',
+      'Neda waited. She knows how to wait so that the silence does not press.',
+      '“I sent them,” I said. “I had run out of jars for the ointment. I said: get me ten jars if you are passing. Luka would have turned fourteen a week later. For ten jars, Neda.”',
       'I had not told that to anyone. Not to Bühler, not to the priest. The girl did not say “it wasn’t your fault”. Everyone says that. She put her head on my shoulder and stayed there until the sun had moved from the desk to the door.'
     ]),
     choices: [{ t: t('Тя вдига рамката, за която е дошла', 'She picks up the frame she came for'), to: 'c6e', fx: { bond: 2 } }]
@@ -198,15 +198,15 @@ export default {
   c6e: {
     ch: 6, art: 'maproom', season: 'summer',
     text: t([
-      'Рамката беше стара, облепена отзад с вестник. От едното ъгълче се подаваше друга хартия. „Маура“, каза Нада странно. „Тук има карта.“',
+      'Рамката беше стара, облепена отзад с вестник. От едното ъгълче се подаваше друга хартия. „Лаура“, каза Неда странно. „Тук има карта.“',
       'Почеркът на Лука. Къщичката, гората, Високото пасище, после пунктир през място, за което всички знаят, че няма път, и накрая кръгче между три върха. До него: „Щилкар. Тук расте звездна роса. С татко я видяхме!!! НЕ КАЗВАЙ на мама – изненада.“',
       'Томас разправяше тази приказка всяка зима. Долина, в която годината не си е тръгнала. Цвете, което цъфти само една нощ, при онзи, който каже истината на глас. Мислех я за приказка.',
-      '„Дванайсети август“, прочете Нада най-долу. Погледна ме. „Това е след два месеца.“'
+      '„Дванайсети август“, прочете Неда най-долу. Погледна ме. „Това е след два месеца.“'
     ], [
-      'The frame was old, backed with newspaper. From one corner another paper stuck out. “Maura,” said Nada in an odd voice. “There’s a map in here.”',
+      'The frame was old, backed with newspaper. From one corner another paper stuck out. “Laura,” said Neda in an odd voice. “There’s a map in here.”',
       'Luka’s handwriting. The cabin, the wood, the High Alp, then a dotted line through a place where everyone knows there is no path, and at the end a small circle between three peaks. Beside it: “Stillkar. Star-dew grows here. Dad and I SAW it!!! DON’T TELL Mum – surprise.”',
       'Thomas told that tale every winter. A valley where the year never left. A flower that blooms on one night only, beside whoever speaks the truth aloud. I thought it was a tale.',
-      '“The twelfth of August,” Nada read at the very bottom. She looked at me. “That’s in two months.”'
+      '“The twelfth of August,” Neda read at the very bottom. She looked at me. “That’s in two months.”'
     ]),
     choices: [
       { t: t('„Ще отидем. Но първо ще те науча на планина.“', '“We will go. But first I will teach you the mountain.”'), to: 'c7a', fx: { bond: 1, xp: { mountain: 1 } } },
@@ -214,7 +214,7 @@ export default {
     ]
   },
 
-  // ───────────── 7 · НАДА ─────────────
+  // ───────────── 7 · НЕДА ─────────────
   c7a: {
     ch: 7, art: 'maproom', season: 'summer',
     text: t([
@@ -246,11 +246,11 @@ export default {
     ch: 7, art: 'forest', season: 'summer',
     text: t([
       'Шепнещата гора шепне наистина. Лишеите висят от смърчовете като бради на стари професори и когато духне, си шушукат за нас.',
-      'Маура върви с отмерена крачка, все една и съща. „Който бърза нагоре, почива на глас“, казва. Козата е с нас. Никой не я е канил.',
+      'Лаура върви с отмерена крачка, все една и съща. „Който бърза нагоре, почива на глас“, казва. Козата е с нас. Никой не я е канил.',
       'Край пътеката има храстче с тъмни плодове. До него – високо растение с една-единствена черна ягода, лъскава като око.'
     ], [
       'The Whispering Wood really does whisper. Lichens hang from the spruces like the beards of old professors, and when the wind blows they gossip about us.',
-      'Maura walks at a measured pace, always the same. “Who hurries uphill, rests out loud,” she says. The goat is with us. Nobody invited her.',
+      'Laura walks at a measured pace, always the same. “Who hurries uphill, rests out loud,” she says. The goat is with us. Nobody invited her.',
       'Beside the path is a low bush with dark fruit. Next to it, a tall plant with one single black berry, shiny as an eye.'
     ]),
     choices: [
@@ -263,13 +263,13 @@ export default {
     fx: { xp: { observe: 1 } },
     text: t([
       '„Зелена звезда под ягодата“, казвам. „Лудо биле.“',
-      'Маура бавно кимва. „Някога жените го капели в очите си, за да им станат големи зениците. Белладона, красива дама. Красивата дама не ги питала дали искат да виждат след това.“',
-      'Боровинките обаче са си боровинки: ниски, синкави, срамежливи. Ядем по шепа. Езиците ни посиняват и Маура ми се изплезва за пръв път, откакто се познаваме.',
+      'Лаура бавно кимва. „Някога жените го капели в очите си, за да им станат големи зениците. Белладона, красива дама. Красивата дама не ги питала дали искат да виждат след това.“',
+      'Боровинките обаче са си боровинки: ниски, синкави, срамежливи. Ядем по шепа. Езиците ни посиняват и Лаура ми се изплезва за пръв път, откакто се познаваме.',
       'Записвам часа.'
     ], [
       '“A green star under the berry,” I say. “Belladonna.”',
-      'Maura nods slowly. “Women once dripped it into their eyes to make the pupils large. Bella donna, beautiful lady. The beautiful lady did not ask whether they wished to see afterwards.”',
-      'The bilberries, though, are just bilberries: low, bluish, shy. We eat a handful each. Our tongues turn blue and Maura sticks hers out at me for the first time since we met.',
+      'Laura nods slowly. “Women once dripped it into their eyes to make the pupils large. Bella donna, beautiful lady. The beautiful lady did not ask whether they wished to see afterwards.”',
+      'The bilberries, though, are just bilberries: low, bluish, shy. We eat a handful each. Our tongues turn blue and Laura sticks hers out at me for the first time since we met.',
       'I write down the time.'
     ]),
     choices: [{ t: t('Излизаме над гората', 'We come out above the trees'), to: 'c7e', fx: { herb: 'bilberry' } }]
@@ -278,12 +278,12 @@ export default {
     ch: 7, art: 'forest', season: 'summer',
     fx: { bond: 1 },
     text: t([
-      'Навеждам се твърде близо. Маура ме хваща за раницата и ме дърпа назад, без дума. Ръката ѝ е студена.',
+      'Навеждам се твърде близо. Лаура ме хваща за раницата и ме дърпа назад, без дума. Ръката ѝ е студена.',
       '„Не я пипах“, казвам.',
       '„Знам. Аз не бях готова.“ Пуска ме чак след малко. „Виждаш ли звездата под нея? Пет зелени лъча. Това е лудо биле. Две-три ягоди. Толкова стига.“',
       'Дълго вървим мълчаливо. После откъсва боровинка, слага я на дланта ми и казва: „А тази е приятел. Виж колко е различна. Гледай, докато ти омръзне. После погледни пак.“'
     ], [
-      'I lean in too close. Maura grabs my rucksack and pulls me back without a word. Her hand is cold.',
+      'I lean in too close. Laura grabs my rucksack and pulls me back without a word. Her hand is cold.',
       '“I didn’t touch it,” I say.',
       '“I know. I was not ready.” She lets go only after a while. “Do you see the star beneath it? Five green points. That is belladonna. Two or three berries. That is all it takes.”',
       'We walk in silence for a long time. Then she picks a bilberry, puts it on my palm and says: “And this one is a friend. See how different it is. Look until you are bored. Then look again.”'
@@ -294,13 +294,13 @@ export default {
     ch: 7, art: 'highalp', season: 'summer',
     text: t([
       'Високото пасище е по-близо до небето, отколкото до Оберлихт. Арниката свети навсякъде, разрошена, сякаш току-що е станала от сън. Между нея стърчат едри растения с жълти цветове на етажи.',
-      '„Тинтява“, казва Маура. „Някои от тези са по-стари от теб. Не копаем. Никога. А това до нея...“ Тоягата ѝ се премества с една педя. „Чемерика. Същият ръст, същото зелено. Стоят като сестри. Едната лекува, другата убива.“',
-      'По склона има прясно разкопана пръст. Някой наскоро е вадил корени. Маура се намръщва, снима мястото и записва деня.',
+      '„Тинтява“, казва Лаура. „Някои от тези са по-стари от теб. Не копаем. Никога. А това до нея...“ Тоягата ѝ се премества с една педя. „Чемерика. Същият ръст, същото зелено. Стоят като сестри. Едната лекува, другата убива.“',
+      'По склона има прясно разкопана пръст. Някой наскоро е вадил корени. Лаура се намръщва, снима мястото и записва деня.',
       'Пред нас пътеката се разделя. Картата на Лука минава през билото. Небето на запад е с цвят на синина.'
     ], [
       'The High Alp is closer to the sky than to Oberlicht. Arnica glows everywhere, tousled, as if it had just got out of bed. Among it stand tall plants with yellow flowers in storeys.',
-      '“Gentian,” says Maura. “Some of these are older than you. We do not dig. Ever. And that one beside it...” Her staff moves by a hand’s breadth. “Hellebore. Same height, same green. They stand like sisters. One heals, the other kills.”',
-      'On the slope there is freshly turned earth. Someone has been digging roots not long ago. Maura frowns, takes a photograph and writes down the day.',
+      '“Gentian,” says Laura. “Some of these are older than you. We do not dig. Ever. And that one beside it...” Her staff moves by a hand’s breadth. “Hellebore. Same height, same green. They stand like sisters. One heals, the other kills.”',
+      'On the slope there is freshly turned earth. Someone has been digging roots not long ago. Laura frowns, takes a photograph and writes down the day.',
       'Ahead of us the path divides. Luka’s map runs along the ridge. The western sky is the colour of a bruise.'
     ]),
     choices: [
@@ -309,18 +309,18 @@ export default {
     ]
   },
 
-  // ───────────── 8 · МАУРА ─────────────
+  // ───────────── 8 · ЛАУРА ─────────────
   c8a: {
     ch: 8, art: 'icecave', season: 'summer',
     text: t([
-      'Бурята ни настигна при скалите. Градушка колкото лешници. Нада видя процепа първа – черна уста с бели зъби.',
+      'Бурята ни настигна при скалите. Градушка колкото лешници. Неда видя процепа първа – черна уста с бели зъби.',
       'Вътре беше тихо. После вятърът влезе след нас и ледът запя. Никой не ми беше казвал, че ледът пее. Дълги тънки тръби висяха от тавана, всяка с друг глас, и бурята свиреше на тях, както дете на пиано: наслуки, а красиво.',
-      'По стените растеше лишей, който светеше. Слабо, синкаво, колкото да видиш ръката си. „Това го няма в тетрадката“, прошепна Нада.',
+      'По стените растеше лишей, който светеше. Слабо, синкаво, колкото да видиш ръката си. „Това го няма в тетрадката“, прошепна Неда.',
       '„Няма го в никоя тетрадка“, казах аз. Томас беше прав. Девет години му дължах това изречение.'
     ], [
-      'The storm caught us at the rocks. Hail like hazelnuts. Nada saw the crack first: a black mouth with white teeth.',
+      'The storm caught us at the rocks. Hail like hazelnuts. Neda saw the crack first: a black mouth with white teeth.',
       'Inside it was quiet. Then the wind came in after us and the ice began to sing. No one had ever told me that ice sings. Long thin pipes hung from the roof, each with its own voice, and the storm played them the way a child plays a piano: at random, yet beautifully.',
-      'On the walls grew a lichen that glowed. Faintly, bluish, just enough to see your own hand. “This isn’t in the notebook,” whispered Nada.',
+      'On the walls grew a lichen that glowed. Faintly, bluish, just enough to see your own hand. “This isn’t in the notebook,” whispered Neda.',
       '“It is in no notebook,” I said. Thomas had been right. For nine years I had owed him that sentence.'
     ]),
     choices: [
@@ -333,13 +333,13 @@ export default {
     fx: { str: -2, bond: 1 },
     text: t([
       'На билото бурята не идва. Тя вече е там и те чака.',
-      'Градушка, после вятър, който повдигна Нада от земята на цяла педя. Хванах я за раницата. Козата легна и ние легнахме до нея, три същества, притиснати в един камък. Броях между светкавицата и гръма. Пет. Три. Две.',
-      '„Маура!“, извика Нада в ухото ми. „Има дупка!“ Пропълзяхме до нея на лакти.',
+      'Градушка, после вятър, който повдигна Неда от земята на цяла педя. Хванах я за раницата. Козата легна и ние легнахме до нея, три същества, притиснати в един камък. Броях между светкавицата и гръма. Пет. Три. Две.',
+      '„Лаура!“, извика Неда в ухото ми. „Има дупка!“ Пропълзяхме до нея на лакти.',
       'Вътре вятърът влезе след нас и ледът запя. Дълги тръби, всяка с друг глас. По стените синкаво светеше лишей. Две мокри жени и една мокра коза стояха и слушаха, без да могат да кажат и дума.'
     ], [
       'On the ridge the storm does not arrive. It is already there, waiting for you.',
-      'Hail, then a wind that lifted Nada a hand’s breadth off the ground. I caught her by the rucksack. The goat lay down and we lay down beside her, three creatures pressed against one stone. I counted between flash and thunder. Five. Three. Two.',
-      '“Maura!” Nada shouted in my ear. “There’s a hole!” We crawled to it on our elbows.',
+      'Hail, then a wind that lifted Neda a hand’s breadth off the ground. I caught her by the rucksack. The goat lay down and we lay down beside her, three creatures pressed against one stone. I counted between flash and thunder. Five. Three. Two.',
+      '“Laura!” Neda shouted in my ear. “There’s a hole!” We crawled to it on our elbows.',
       'Inside, the wind came in after us and the ice began to sing. Long pipes, each with its own voice. On the walls a lichen glowed bluish. Two wet women and one wet goat stood listening, unable to say a word.'
     ]),
     choices: [
@@ -352,21 +352,21 @@ export default {
     text: t([
       'Гледах тавана, вместо да гледам в краката си. Четирийсет години планина и паднах като туристка. Ледът ме взе, завъртя ме и ме подаде на една скала.',
       'Бедрото. Китката. Нещо топло над веждата. Болката беше бяла и много спокойна. Опитах да стана и пещерата се наклони.',
-      '„Не мърдайте“, каза Нада. Гласът ѝ беше друг. Познавах го. Моят, от печката, през март.',
+      '„Не мърдайте“, каза Неда. Гласът ѝ беше друг. Познавах го. Моят, от печката, през март.',
       'Исках да ѝ кажа какво да прави. Отворих уста, а после я затворих. Ако сега говоря аз, тя никога няма да разбере, че знае.'
     ], [
       'I was looking at the roof instead of at my feet. Forty years of mountains and I fell like a tourist. The ice took me, spun me and handed me to a rock.',
       'My hip. My wrist. Something warm above my eyebrow. The pain was white and very calm. I tried to get up and the cave tilted.',
-      '“Don’t move,” said Nada. Her voice was different. I knew it. It was mine, from beside the stove, in March.',
+      '“Don’t move,” said Neda. Her voice was different. I knew it. It was mine, from beside the stove, in March.',
       'I wanted to tell her what to do. I opened my mouth, and then I closed it. If I speak now, she will never find out that she knows.'
     ]),
     trial: {
       name: t('Изпитанието в леда', 'The trial in the ice'), skill: 'prepare', pass: 3, ok: 'c8d', fail: 'c8e',
       qs: [
-        { q: t('Нада първо:', 'First of all, Nada:'), o: [t('ме изправя на крака', 'pulls me to my feet'), t('ме пита къде боли, мога ли да мърдам пръсти и ме завива', 'asks where it hurts, whether my fingers move, and wraps me up'), t('хуква за помощ в бурята', 'runs for help into the storm')], a: 1, why: t('Първо оглед и топлина. Бурята навън е по-опасна от натъртване.', 'First check and keep warm. The storm outside is more dangerous than a bruise.') },
+        { q: t('Неда първо:', 'First of all, Neda:'), o: [t('ме изправя на крака', 'pulls me to my feet'), t('ме пита къде боли, мога ли да мърдам пръсти и ме завива', 'asks where it hurts, whether my fingers move, and wraps me up'), t('хуква за помощ в бурята', 'runs for help into the storm')], a: 1, why: t('Първо оглед и топлина. Бурята навън е по-опасна от натъртване.', 'First check and keep warm. The storm outside is more dangerous than a bruise.') },
         { q: t('Китката е подута и синя, кожата е цяла. Какво има в аптечката за това?', 'The wrist is swollen and blue, the skin unbroken. What in the kit is for that?'), o: [{ herb: 'arnica' }, { herb: 'gentian' }, { herb: 'nettle' }], a: 0, why: t('Арника – върху здрава кожа и само отвън.', 'Arnica: on whole skin, outside only.') },
         { q: t('А на разкървавеното чело?', 'And the graze on my forehead?'), o: [t('Също арника', 'Arnica too'), t('Чиста преварена вода и стерилна марля', 'Clean boiled water and sterile gauze'), t('Сняг', 'Snow')], a: 1, why: t('По рана арника не се слага.', 'Arnica never goes on a wound.') },
-        { q: t('Осем вечерта е. Нада:', 'It is eight in the evening. Nada:'), o: [t('не звъни, за да не плаши баща си', 'does not call, so as not to scare her father'), t('се обажда по радиостанцията и казва точно какво е станало', 'calls on the radio and says exactly what has happened')], a: 1, why: t('Помощта знае къде да дойде само ако ѝ кажеш истината.', 'Help only knows where to come if you tell the truth.') }
+        { q: t('Осем вечерта е. Неда:', 'It is eight in the evening. Neda:'), o: [t('не звъни, за да не плаши баща си', 'does not call, so as not to scare her father'), t('се обажда по радиостанцията и казва точно какво е станало', 'calls on the radio and says exactly what has happened')], a: 1, why: t('Помощта знае къде да дойде само ако ѝ кажеш истината.', 'Help only knows where to come if you tell the truth.') }
       ]
     }
   },
@@ -374,12 +374,12 @@ export default {
     ch: 8, art: 'icecare', season: 'summer',
     fx: { bond: 2, seeds: 1, herb: 'arnica', xp: { prepare: 2 } },
     text: t([
-      'Не сбърка нищо. Говореше ми, докато работеше, а ръцете ѝ не трепереха. „Сега ще е студено. Сега ще стегна. Кажете ми, ако боли.“ По радиостанцията обясни всичко на Бюлер, ясно и по ред. „Натъртено“, рече той. „Слушайте лекарката си, Маура. И утре вижте дали можете да ходите.“',
+      'Не сбърка нищо. Говореше ми, докато работеше, а ръцете ѝ не трепереха. „Сега ще е студено. Сега ще стегна. Кажете ми, ако боли.“ По радиостанцията обясни всичко на Бюлер, ясно и по ред. „Натъртено“, рече той. „Слушайте лекарката си, Лаура. И утре вижте дали можете да ходите.“',
       'После тя сгъна шала си под главата ми. Дълго мълча.',
       '„Можеше да ви загубя“, каза накрая.',
       'Не знаех какво да отговоря. Ледът свиреше нещо в минор. Подадох ѝ здравата си ръка и тя я държа, докато заспа.'
     ], [
-      'She did not get a thing wrong. She talked to me while she worked and her hands did not shake. “This will be cold. Now I’ll tighten it. Tell me if it hurts.” On the radio she explained it all to Bühler, clearly and in order. “Bruised,” he said. “Listen to your doctor, Maura. And see tomorrow whether you can walk.”',
+      'She did not get a thing wrong. She talked to me while she worked and her hands did not shake. “This will be cold. Now I’ll tighten it. Tell me if it hurts.” On the radio she explained it all to Bühler, clearly and in order. “Bruised,” he said. “Listen to your doctor, Laura. And see tomorrow whether you can walk.”',
       'Then she folded her scarf under my head. She was silent for a long time.',
       '“I could have lost you,” she said at last.',
       'I did not know what to answer. The ice was playing something in a minor key. I gave her my good hand and she held it until she fell asleep.'
@@ -395,14 +395,14 @@ export default {
     text: t([
       'Обърка се. Посегна към едно, спря, погледна ме. В очите ѝ видях онзи ужас, който познавам отвътре: ами ако направя по-лошо?',
       '„Тетрадката“, казах тихо. „Дишай. После тетрадката.“',
-      { if: 'arnicaPause', p: 'Тя отвори на страницата, където през март си беше записала: „Арника – САМО здрава кожа. Маура спря.“ Беше подчертала „спря“ два пъти.' },
+      { if: 'arnicaPause', p: 'Тя отвори на страницата, където през март си беше записала: „Арника – САМО здрава кожа. Лаура спря.“ Беше подчертала „спря“ два пъти.' },
       { ifNot: ['arnicaPause'], p: 'Тя отвори на страницата от първата ни вечер: „Рана – невен. Синина – арника. Никога обратното.“ Беше подчертала „никога“ два пъти.' },
       'След това всичко потръгна. По радиостанцията Бюлер потвърди: натъртено, нищо счупено.',
       'Не ми е нужна ученичка, която не греши. Нужна ми е такава, която записва.'
     ], [
       'She got muddled. She reached for one thing, stopped, looked at me. In her eyes I saw the terror I know from the inside: what if I make it worse?',
       '“The notebook,” I said quietly. “Breathe. Then the notebook.”',
-      { if: 'arnicaPause', p: 'She opened it at the page where in March she had written: “Arnica – ONLY whole skin. Maura stopped.” She had underlined “stopped” twice.' },
+      { if: 'arnicaPause', p: 'She opened it at the page where in March she had written: “Arnica – ONLY whole skin. Laura stopped.” She had underlined “stopped” twice.' },
       { ifNot: ['arnicaPause'], p: 'She opened it at the page from our first evening: “Wound – marigold. Bruise – arnica. Never the other way round.” She had underlined “never” twice.' },
       'After that everything went smoothly. On the radio Bühler confirmed it: bruised, nothing broken.',
       'I do not need a pupil who makes no mistakes. I need one who writes them down.'
@@ -417,11 +417,11 @@ export default {
     text: t([
       'Не беше светлина от вход. Беше зелена. Миришеше на пролет и на ябълки едновременно, а това не е редно.',
       'Можех да ходя, ако някой ме подпира. Проходът беше тесен и хлъзгав. От онази октомврийска нощ не бях позволявала на никого да върви пред мен. Който върви отпред, може да падне пръв.',
-      'Нада държеше края на въжето. „Аз ще водя“, каза. Не питаше. Предлагаше.'
+      'Неда държеше края на моето въже. „Аз ще водя“, каза. Не питаше. Предлагаше.'
     ], [
       'It was not the light of an entrance. It was green. It smelled of spring and of apples at the same time, which is not proper.',
       'I could walk if someone supported me. The passage was narrow and slippery. Since that October night I had let no one walk ahead of me. Whoever goes first can fall first.',
-      'Nada was holding the end of the rope. “I’ll lead,” she said. She was not asking. She was offering.'
+      'Neda was holding the end of my rope. “I’ll lead,” she said. She was not asking. She was offering.'
     ]),
     choices: [
       { t: t('Давам ѝ въжето', 'Give her the rope'), to: 'c9a', fx: { bond: 2, flag: 'trusted' } },

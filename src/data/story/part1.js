@@ -1,16 +1,16 @@
 const t = (bg, en) => ({ bg, en })
 
 export default {
-  // ───────────── 1 · НАДА ─────────────
+  // ───────────── 1 · НЕДА ─────────────
   c1a: {
     ch: 1, art: 'town', season: 'winter',
     text: t([
-      'Казвам се Нада Петрович, на тринайсет съм и днес целият седми клас се смя на думата „трънка“.',
+      'Казвам се Неда Петрович, на тринайсет съм и днес целият седми клас се смя на думата „трънка“.',
       'Не на самата трънка. На това как я казвам. Госпожа Аебли попита кой познава диво растение, аз вдигнах ръка и от устата ми излезе сръбски, немски и нещо, което не е нито едно от двете. Флориан Цурбухен го повтори с моя акцент. Добре го докара, между другото.',
       'Под чина стисках тетрадката на баба Ружа. Зелена корица, мирис на мащерка, рисунки на цветя и ситни букви. Баба знаеше билките на Златибор така, както другите знаят съседите си. Пиша ѝ всяка неделя. Тя не отговаря, но баба никога не си е падала по писането.',
       'Вкъщи мама кашля от три седмици. На страница дванайсета баба е нарисувала жълто цвете и под него: „Аглика. За гърди. Излиза първа, още през снега.“'
     ], [
-      'My name is Nada Petrović, I am thirteen, and today the whole seventh grade laughed at the word “blackthorn”.',
+      'My name is Neda Petrović, I am thirteen, and today the whole seventh grade laughed at the word “blackthorn”.',
       'Not at the blackthorn itself. At the way I say it. Ms Aebli asked who knew a wild plant, I put my hand up, and out came Serbian, German and something that is neither. Florian Zurbuchen repeated it in my accent. He got it rather well, by the way.',
       'Under the desk I was gripping Baba Ruža’s notebook. Green cover, smell of thyme, drawings of flowers and tiny letters. Baba knew the herbs of Zlatibor the way other people know their neighbours. I write to her every Sunday. She doesn’t answer, but Baba was never one for writing.',
       'At home Mum has been coughing for three weeks. On page twelve Baba drew a yellow flower and wrote beneath it: “Cowslip. For the chest. Comes up first, while there is still snow.”'
@@ -98,7 +98,7 @@ export default {
     ]
   },
 
-  // ───────────── 2 · МАУРА ─────────────
+  // ───────────── 2 · ЛАУРА ─────────────
   c2a: {
     ch: 2, art: 'cabin', season: 'winter',
     text: t([
@@ -199,24 +199,24 @@ export default {
     ]
   },
 
-  // ───────────── 3 · НАДА ─────────────
+  // ───────────── 3 · НЕДА ─────────────
   c3a: {
     ch: 3, art: 'hearth', season: 'winter',
     text: t([
-      'Събуждам се и най-напред подушвам въздуха. Дим, мед, сено и още двайсет неща, на които не знам името. Таванът е окачен с градина, обърната наопаки.',
-      { if: 'three', p: '„Бяхме трима“, каза ми снощи Маура, преди да угаси лампата. Не каза какво е станало. Аз не попитах. Баба ме е учила, че някои врати се чукат с мълчание.' },
-      { ifNot: ['three'], p: '„Живея сама“, каза ми снощи Маура. Но чиниите бяха три, а чорапите ми са на момче.' },
+      'Събуждам се и най-напред подушвам въздуха. Дим, мед, сено и още двайсет неща, на които не знам името. От тавана виси цяла градина, обърната наопаки.',
+      { if: 'three', p: '„Бяхме трима“, каза ми снощи Лаура, преди да угаси лампата. Не каза какво е станало. Аз не попитах. Баба ме е учила, че на някои врати се чука с мълчание.' },
+      { ifNot: ['three'], p: '„Живея сама“, каза ми снощи Лаура. Но чиниите бяха три, а чорапите ми са на момче.' },
       'Жената до прозореца разчиства сухи листа. Косата ѝ е сива като скала, а очите – като нещо, което е стояло дълго на дъжд. Козата зад стъклото ми показва език.',
-      '„Нада“, казвам. „Така се казвам. На сръбски значи надежда.“',
-      'Ръцете ѝ спират за миг. „Тежко име за малко момиче.“',
-      '„Свиквам“, казвам аз.'
+      '„Неда“, казвам. „Така се казвам. Идва от неделя. В неделя съм се родила.“',
+      'Ръцете ѝ спират за миг. „Тук казват, че неделните деца носят късмет.“',
+      '„Още го чакам“, казвам аз.'
     ], [
       'I wake up and the first thing I do is smell. Smoke, honey, hay and twenty other things I have no name for. The ceiling is hung with a garden turned upside down.',
-      { if: 'three', p: '“There used to be three of us,” Maura told me last night before she put out the lamp. She didn’t say what happened. I didn’t ask. Baba taught me that some doors are knocked on with silence.' }, { ifNot: ['three'], p: '“I live alone,” Maura told me last night. But there were three plates, and my socks belong to a boy.' },
+      { if: 'three', p: '“There used to be three of us,” Laura told me last night before she put out the lamp. She didn’t say what happened. I didn’t ask. Baba taught me that some doors are knocked on with silence.' }, { ifNot: ['three'], p: '“I live alone,” Laura told me last night. But there were three plates, and my socks belong to a boy.' },
       'The woman by the window is sorting dry leaves. Her hair is grey as rock and her eyes look like something left out in the rain a long time. Behind the glass the goat sticks out her tongue at me.',
-      '“Nada,” I say. “That’s my name. In Serbian it means hope.”',
-      'Her hands stop for a moment. “A heavy name for a small girl.”',
-      '“I’m getting used to it,” I say.'
+      '“Neda,” I say. “That’s my name. It comes from our word for Sunday. I was born on one.”',
+      'Her hands stop for a moment. “Around here they say Sunday’s children bring luck.”',
+      '“I’m still waiting for it,” I say.'
     ]),
     choices: [
       { t: t('Питам за имената на билките по гредите', 'Ask for the names of the herbs on the beams'), roll: { skill: 'observe', dc: 7 }, ok: 'c3b', fail: 'c3c' },
@@ -228,12 +228,12 @@ export default {
     fx: { herb: 'linden', xp: { observe: 1 } },
     text: t([
       'Вземам едно стръкче: сухо цветче, което виси от бледо крилце, като парашут. „Това е липа“, казвам. „Снощи беше в чашата ми.“',
-      'Маура ме поглежда така, както козата гледа Маура. „Откъде знаеш?“',
+      'Лаура ме поглежда така, както козата гледа Лаура. „Откъде знаеш?“',
       '„От крилцето. Баба го е нарисувала.“ Отварям тетрадката. Липата е на страница четири.',
       'Тя докосва рисунката с един пръст, без да докосва хартията. После става рязко и слага чайника, макар че вече ври.'
     ], [
       'I pick up a sprig: a dry flower hanging from a pale wing, like a parachute. “This is linden,” I say. “It was in my cup last night.”',
-      'Maura looks at me the way the goat looks at Maura. “How do you know?”',
+      'Laura looks at me the way the goat looks at Laura. “How do you know?”',
       '“By the wing. Baba drew it.” I open the notebook. Linden is on page four.',
       'She touches the drawing with one finger without touching the paper. Then she gets up sharply and puts the kettle on, though it is already boiling.'
     ]),
@@ -244,12 +244,12 @@ export default {
     fx: { herb: 'linden' },
     text: t([
       '„Това е... жасмин?“, опитвам.',
-      '„Това е метла“, казва Маура.',
+      '„Това е метла“, казва Лаура.',
       'Мълчим. После издава звук, който прилича на ръждясала панта. Минава ми време да разбера, че се е засмяла. Сваля друга китка и я слага в дланта ми: сухи цветчета, всяко виси от бледо крилце. „Липа. Снощи я пи. Запомни крилцето и няма да я сбъркаш.“',
       'Запомням крилцето. Запомням и пантата.'
     ], [
       '“That is... jasmine?” I try.',
-      '“That is a broom,” says Maura.',
+      '“That is a broom,” says Laura.',
       'We are silent. Then she makes a sound like a rusty hinge. It takes me a while to understand that she has laughed. She takes down another bunch and puts it in my palm: dry flowers, each hanging from a pale wing. “Linden. You drank it last night. Remember the wing and you won’t mistake it.”',
       'I remember the wing. I remember the hinge too.'
     ]),
@@ -258,16 +258,16 @@ export default {
   c3d: {
     ch: 3, art: 'cabin', season: 'winter',
     text: t([
-      'Татко влиза пръв. Не вика. По-страшно е: прегръща ме и усещам как трепери. Зад него доктор Бюлер си чисти очилата и преглежда глезена ми. „Който те е превързал, си разбира от работата“, казва той. Гледа Маура. Тя гледа в пода.',
+      'Татко влиза пръв. Не вика. По-страшно е: прегръща ме и усещам как трепери. Зад него доктор Бюлер си чисти очилата и преглежда глезена ми. „Който те е превързал, си разбира от работата“, казва той. Гледа Лаура. Тя гледа в пода.',
       '„Искам да се науча“, казвам. Излиза ми наведнъж, на два езика. „На това. На всичко, дето виси тук.“',
       '„Ти повече няма да стъпиш на тази планина“, казва татко.',
-      '„Аз никого не уча“, казва Маура в същия миг.',
+      '„Аз никого не уча“, казва Лаура в същия миг.',
       'Козата блее. Тя единствена е на моя страна.'
     ], [
-      'Dad comes in first. He doesn’t shout. It’s worse: he hugs me and I feel him trembling. Behind him Dr Bühler wipes his glasses and examines my ankle. “Whoever bandaged you knows her business,” he says. He looks at Maura. She looks at the floor.',
+      'Dad comes in first. He doesn’t shout. It’s worse: he hugs me and I feel him trembling. Behind him Dr Bühler wipes his glasses and examines my ankle. “Whoever bandaged you knows her business,” he says. He looks at Laura. She looks at the floor.',
       '“I want to learn,” I say. It comes out all at once, in two languages. “This. Everything that hangs here.”',
       '“You are never setting foot on this mountain again,” says Dad.',
-      '“I do not teach anyone,” says Maura at the same moment.',
+      '“I do not teach anyone,” says Laura at the same moment.',
       'The goat bleats. She is the only one on my side.'
     ]),
     choices: [
@@ -277,7 +277,7 @@ export default {
     ]
   },
 
-  // ───────────── 4 · МАУРА ─────────────
+  // ───────────── 4 · ЛАУРА ─────────────
   c4a: {
     ch: 4, art: 'notebook', season: 'spring',
     text: t([
@@ -301,13 +301,13 @@ export default {
     ch: 4, art: 'bakery', season: 'spring',
     text: t([
       'От две години не бях слизала в Оберлихт за повече от сол и кибрит. Липата на площада беше пораснала. Аз се бях смалила.',
-      'Хората ме поздравяваха със същия глас, с който говорят в църква. „Горката Маура.“ Мислят, че не чувам. Старият Уели Цурбухен свали шапка. Внукът му Флориан ме гледаше, сякаш съм излязла от приказка, и то не като феята.',
-      'В пекарната една жена бършеше тезгяха и кашляше в лакътя си. Имаше очите на момичето. „Вие сте Маура“, каза Милена Петрович. „Вие ми върнахте детето.“',
+      'Хората ме поздравяваха със същия глас, с който говорят в църква. „Горката Лаура.“ Мислят, че не чувам. Старият Уели Цурбухен свали шапка. Внукът му Флориан ме гледаше, сякаш съм излязла от приказка, и то не като феята.',
+      'В пекарната една жена бършеше тезгяха и кашляше в лакътя си. Имаше очите на момичето. „Вие сте Лаура“, каза Милена Петрович. „Вие ми върнахте детето.“',
       'Никой не ме беше учил какво се отговаря на такова изречение. Знам само какво е да не ти го кажат.'
     ], [
       'For two years I had not come down to Oberlicht for more than salt and matches. The linden on the square had grown. I had shrunk.',
-      'People greeted me in the voice they use in church. “Poor Maura.” They think I do not hear. Old Ueli Zurbuchen took off his hat. His grandson Florian stared at me as if I had stepped out of a fairy tale, and not as the fairy.',
-      'In the bakery a woman was wiping the counter and coughing into her elbow. She had the girl’s eyes. “You are Maura,” said Milena Petrović. “You gave me back my child.”',
+      'People greeted me in the voice they use in church. “Poor Laura.” They think I do not hear. Old Ueli Zurbuchen took off his hat. His grandson Florian stared at me as if I had stepped out of a fairy tale, and not as the fairy.',
+      'In the bakery a woman was wiping the counter and coughing into her elbow. She had the girl’s eyes. “You are Laura,” said Milena Petrović. “You gave me back my child.”',
       'No one had ever taught me what one answers to such a sentence. I only know what it is like when nobody comes to say it.'
     ]),
     choices: [
@@ -318,11 +318,11 @@ export default {
   c4d: {
     ch: 4, art: 'bakery', season: 'spring',
     text: t([
-      'Стигнах до прага. Вратата се отвори отвън и Нада едва не ме събори. Носеше чорапите. Изпрани, изгладени и вързани с панделка. Никой на този свят не глади чорапи.',
+      'Стигнах до прага. Вратата се отвори отвън и Неда едва не ме събори. Носеше чорапите. Изпрани, изгладени и вързани с панделка. Никой на този свят не глади чорапи.',
       '„Щях да ги донеса в събота“, каза тя, останала без дъх. „После в другата събота. Да проверя дали стават. После пак.“',
       'Зад мен Милена се засмя, закашля се и пак се засмя. А аз стоях с един чифт сини чорапи в ръце и не намирах нито една причина, която да издържи на глас.'
     ], [
-      'I got as far as the doorstep. The door opened from outside and Nada nearly knocked me over. She was carrying the socks. Washed, ironed and tied with a ribbon. Nobody in this world irons socks.',
+      'I got as far as the doorstep. The door opened from outside and Neda nearly knocked me over. She was carrying the socks. Washed, ironed and tied with a ribbon. Nobody in this world irons socks.',
       '“I was going to bring them on Saturday,” she said, out of breath. “Then the Saturday after. To check that they fit. And then again.”',
       'Behind me Milena laughed, coughed and laughed again. And I stood there with a pair of blue socks in my hands and could not find a single reason that would survive being said aloud.'
     ]),
@@ -332,13 +332,13 @@ export default {
     ch: 4, art: 'bakery', season: 'spring',
     text: t([
       'Договорихме се над кифла с мак. Съботите. До смрачаване. Бащата, Драган, ще я качва до ливадата и ще я чака там. Доктор Бюлер, който уж случайно купуваше хляб, добави: „И нищо не влиза в ничия уста, без да ми кажете.“ Съгласих се. Той е единственият човек в градчето, който никога не ме е съжалявал на глас.',
-      '„Има правила“, казах на Нада. „Ще ги научиш, преди да откъснеш и една тревичка.“',
+      '„Има правила“, казах на Неда. „Ще ги научиш, преди да откъснеш и една тревичка.“',
       '„Колко са?“',
       '„Повече, отколкото би искала. По-малко, отколкото ти трябват.“',
       'По пътя нагоре открих, че си тананикам. Спрях веднага. После, понеже нямаше никой освен козата, продължих.'
     ], [
       'We settled it over a poppy-seed bun. Saturdays. Until dusk. The father, Dragan, would bring her up to the meadow and wait there. Dr Bühler, who happened to be buying bread, added: “And nothing goes into anyone’s mouth without my hearing of it.” I agreed. He is the only person in town who has never pitied me aloud.',
-      '“There are rules,” I told Nada. “You will learn them before you pick a single blade of grass.”',
+      '“There are rules,” I told Neda. “You will learn them before you pick a single blade of grass.”',
       '“How many are there?”',
       '“More than you would like. Fewer than you need.”',
       'On the way up I found I was humming. I stopped at once. Then, since there was no one about but the goat, I went on.'

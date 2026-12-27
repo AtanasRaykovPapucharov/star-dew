@@ -1,7 +1,7 @@
 <template>
   <q-page class="home">
     <SceneView art="cover" season="summer" class="home__scene" />
-    <div class="home__panel sheet pov-maura">
+    <div class="home__panel sheet pov-laura">
       <div class="ribbon home__ribbon" aria-hidden="true" />
       <div class="home__body">
         <h1>{{ t('app.title') }}</h1>

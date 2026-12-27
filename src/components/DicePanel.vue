@@ -51,7 +51,7 @@ const items = Object.values(NODES).find((n) => n.pack).pack.items
 const modName = (m) => {
   if (m.type === 'perk') return x(perkById[m.id].name)
   if (m.type === 'item') return x(items.find((i) => i.id === m.id).name)
-  return game.pov === 'maura' ? t('dice.maura') : skillName.value
+  return game.pov === 'laura' ? t('dice.laura') : skillName.value
 }
 
 const faces = ref([3, 4])

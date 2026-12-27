@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { NODES, CHAPTERS, chapterByN, pickEnding } from '../data/story/index.js'
 import { HERBS, REAL_HERBS, herbById } from '../data/herbs.js'
 import { LESSONS, ORDERS } from '../data/lessons.js'
-import { PERKS, perkById, levelOf, MAURA_SKILLS } from '../data/skills.js'
+import { PERKS, perkById, levelOf, LAURA_SKILLS } from '../data/skills.js'
 
 const KEY = 'zvezdna-rosa.save'
 export const STR_MAX = 10
@@ -14,7 +14,7 @@ const fresh = () => ({
   chapter: 0,            // furthest chapter reached
   done: [],              // finished chapters
   str: STR_MAX,          // strength
-  bond: 0,               // love between Nada and Maura
+  bond: 0,               // love between Neda and Laura
   flags: {},
   items: [],
   xp: { observe: 2, gather: 0, prepare: 0, mountain: 0, heart: 2 },
@@ -43,6 +43,8 @@ export function restore (raw) {
     if (b === null || (Array.isArray(b) ? Array.isArray(v) : typeof v === typeof b && !Array.isArray(v))) base[k] = v
   })
   base.xp = { ...fresh().xp, ...base.xp }
+  // Reward keys hold the English text of a choice; the heroines were called Nada and Maura before version 1.2.
+  base.earned = Object.fromEntries(Object.entries(base.earned).map(([k, v]) => [k.replace(/\bNada\b/g, 'Neda').replace(/\bMaura\b/g, 'Laura'), v]))
   if (base.node && !NODES[base.node]) base.node = null
   if (base.gate && !NODES[base.gate]) base.gate = null
   if (base.started && !base.node && !base.gate) base.gate = (chapterByN[base.chapter] || CHAPTERS[0]).start
@@ -55,7 +57,7 @@ export const useGame = defineStore('game', {
 
   getters: {
     current: (s) => (s.node ? NODES[s.node] : null),
-    pov: (s) => { const n = NODES[s.gate || s.node]; return n ? chapterByN[n.ch].pov : 'nada' },
+    pov: (s) => { const n = NODES[s.gate || s.node]; return n ? chapterByN[n.ch].pov : 'neda' },
     level: (s) => (skill) => levelOf(s.xp[skill]),
     herbCount: (s) => REAL_HERBS.filter((h) => s.herbs[h.id]).length,
     lessonCount: (s) => Object.keys(s.lessons).length,
@@ -162,9 +164,9 @@ export const useGame = defineStore('game', {
 
     // ── Dice ─────────────────────────────────────────────
     rollMods (roll) {
-      const maura = this.pov === 'maura'
-      const mods = [{ type: 'skill', id: roll.skill, n: maura ? MAURA_SKILLS[roll.skill] : this.level(roll.skill) }]
-      if (!maura) PERKS.filter((p) => p.bonus && p.skill === roll.skill && this.perks.includes(p.id)).forEach((p) => mods.push({ type: 'perk', id: p.id, n: p.bonus }))
+      const laura = this.pov === 'laura'
+      const mods = [{ type: 'skill', id: roll.skill, n: laura ? LAURA_SKILLS[roll.skill] : this.level(roll.skill) }]
+      if (!laura) PERKS.filter((p) => p.bonus && p.skill === roll.skill && this.perks.includes(p.id)).forEach((p) => mods.push({ type: 'perk', id: p.id, n: p.bonus }))
       if (roll.item && this.items.includes(roll.item)) mods.push({ type: 'item', id: roll.item, n: 2 })
       return mods
     },

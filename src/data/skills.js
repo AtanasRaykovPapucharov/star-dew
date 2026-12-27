@@ -19,19 +19,19 @@ export const PERKS = [
   { id: 'lighthand', skill: 'gather', level: 1, cost: 1, bonus: 1, name: t('Лека ръка', 'Light hand'), about: t('+1 при всяко хвърляне за бране.', '+1 to every Gathering roll.') },
   { id: 'basket', skill: 'gather', level: 3, cost: 2, name: t('Кошница с две дръжки', 'Two-handled basket'), about: t('Излизането за билки не струва сили.', 'Foraging trips cost no strength.') },
   { id: 'warmhands', skill: 'prepare', level: 1, cost: 1, bonus: 1, name: t('Топли ръце', 'Warm hands'), about: t('+1 при всяко хвърляне за приготвяне.', '+1 to every Preparation roll.') },
-  { id: 'apron', skill: 'prepare', level: 3, cost: 2, name: t('Престилката на Маура', 'Maura’s apron'), about: t('Всяка изпълнена поръчка носи допълнително семенце.', 'Every filled order brings one extra seed.') },
+  { id: 'apron', skill: 'prepare', level: 3, cost: 2, name: t('Престилката на Лаура', 'Laura’s apron'), about: t('Всяка изпълнена поръчка носи допълнително семенце.', 'Every filled order brings one extra seed.') },
   { id: 'goatstep', skill: 'mountain', level: 1, cost: 1, bonus: 1, name: t('Козя стъпка', 'Goat step'), about: t('+1 при всяко хвърляне за планинарство.', '+1 to every Mountain roll.') },
   { id: 'secondwind', skill: 'mountain', level: 3, cost: 2, name: t('Втори дъх', 'Second wind'), about: t('Новото хвърляне струва 1 сила вместо 2.', 'A reroll costs 1 strength instead of 2.') },
   { id: 'steady', skill: 'heart', level: 1, cost: 1, bonus: 1, name: t('Тих глас', 'Quiet voice'), about: t('+1 при всяко хвърляне за сърцатост.', '+1 to every Heart roll.') },
-  { id: 'hope', skill: 'heart', level: 3, cost: 2, name: t('Нада значи надежда', 'Nada means hope'), about: t('Две единици вече не са провал.', 'Double ones are no longer a failure.') }
+  { id: 'hope', skill: 'heart', level: 3, cost: 2, name: t('Неделно дете', 'Sunday’s child'), about: t('Две единици вече не са провал.', 'Double ones are no longer a failure.') }
 ]
 export const perkById = Object.fromEntries(PERKS.map((p) => [p.id, p]))
 
-/** Maura has forty years on the mountain, so her chapters use fixed values. */
-export const MAURA_SKILLS = { observe: 4, gather: 4, prepare: 5, mountain: 4, heart: 2 }
+/** Laura has forty years on the mountain, so her chapters use fixed values. */
+export const LAURA_SKILLS = { observe: 4, gather: 4, prepare: 5, mountain: 4, heart: 2 }
 
 export const BADGES = [
-  { id: 'rescued', name: t('Намерена в снега', 'Found in the snow'), about: t('Маура и Нада се срещнаха.', 'Maura and Nada met.') },
+  { id: 'rescued', name: t('Намерена в снега', 'Found in the snow'), about: t('Лаура и Неда се срещнаха.', 'Laura and Neda met.') },
   { id: 'firstherb', name: t('Първа билка', 'First herb'), about: t('Първа страница в хербария.', 'First page in the herbarium.') },
   { id: 'ten', name: t('Десет страници', 'Ten pages'), about: t('Десет билки в хербария.', 'Ten herbs in the herbarium.') },
   { id: 'all', name: t('Пълен хербарий', 'Full herbarium'), about: t('Всичките двайсет билки.', 'All twenty herbs.') },

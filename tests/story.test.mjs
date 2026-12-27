@@ -3,6 +3,7 @@
  * Checks links, translations, pictures, quizzes, and that no player can get stuck.
  */
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createPinia, setActivePinia } from 'pinia'
 import { NODES, CHAPTERS, ENDINGS, pickEnding } from '../src/data/story/index.js'
 import { HERBS, REAL_HERBS, herbById, BOOKS } from '../src/data/herbs.js'
@@ -13,6 +14,8 @@ import { CUTS, KEEP } from '../src/data/cuts.js'
 import { HERB_ART_IDS } from '../src/art/herbArt.js'
 import { SCENE_IDS } from '../src/art/sceneArt.js'
 import { useGame, restore } from '../src/stores/game.js'
+import bgUi from '../src/i18n/bg/index.js'
+import enUi from '../src/i18n/en/index.js'
 
 const runs = Number(process.argv[2] || 3000)
 const CYR = /[А-Яа-я]/
@@ -46,7 +49,7 @@ Object.entries(NODES).forEach(([id, n]) => {
   fx.forEach((f) => { if (f.herb) assert.ok(herbById[f.herb]); if (f.poison) assert.ok(herbById[f.poison]); if (f.badge) assert.ok(BADGES.some((b) => b.id === f.badge), f.badge) })
 })
 assert.deepEqual(Object.keys(NODES).filter((id) => !reach.has(id)), [], 'unreachable pages')
-CHAPTERS.forEach((c, i) => { assert.equal(c.pov, i % 2 ? 'maura' : 'nada', 'chapters must alternate'); assert.ok(placeById[c.place]) })
+CHAPTERS.forEach((c, i) => { assert.equal(c.pov, i % 2 ? 'laura' : 'neda', 'chapters must alternate'); assert.ok(placeById[c.place]) })
 LESSONS.forEach((l) => { quiz(l.quiz, l.id); l.cards.forEach((c) => [c.pic, c.pic2].filter(Boolean).forEach((p) => assert.ok(herbById[p]))) })
 ORDERS.forEach((o) => { assert.ok(METHODS.some((m) => m.id === o.method)); (o.herbs || []).forEach((h) => assert.ok(herbById[h])) })
 HERBS.forEach((h) => { assert.ok(HERB_ART_IDS.includes(h.id), `no picture: ${h.id}`); h.locs.forEach((l) => assert.ok(placeById[l])); h.src.forEach(([b]) => assert.ok(BOOKS[b])) })
@@ -55,6 +58,18 @@ HERBS.forEach((h) => { assert.ok(HERB_ART_IDS.includes(h.id), `no picture: ${h.i
 const good = { started: true, node: 'c5a', chapter: 5, done: [1, 2, 3, 4], xp: { observe: 4 }, str: 6 }
 assert.equal(restore(JSON.stringify(good)).node, 'c5a'); assert.equal(restore(good).xp.heart, 2)
 ;[null, '', '{', '[]', '7', { started: true, node: 'gone' }, { herbs: null, badges: 'x', str: 'many' }].forEach((raw) => { const s = restore(raw); assert.equal(typeof s.str, 'number'); assert.ok(Array.isArray(s.badges)); assert.ok(!s.started || s.node || s.gate) })
+// Saves from before version 1.2 hold the heroines' old names inside the reward keys
+assert.deepEqual(Object.keys(restore({ ...good, earned: { 'c:c4b:Ask Nada about Maura': true } }).earned), ['c:c4b:Ask Neda about Laura'])
+assert.deepEqual(restore({ ...good, earned: null }).earned, {})
+// Every interface text is used, and every text the code asks for exists in both languages
+const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' && !Array.isArray(v) ? flat(v, `${p}${k}.`) : [p + k]))
+const uiKeys = flat(bgUi); assert.deepEqual(uiKeys, flat(enUi))
+const files = readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter((f) => /\.(vue|js)$/.test(f))
+const code = files.map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n')
+const dynamic = /^(nav\.|story\.(neda|laura)$|herbs\.(habitat|part|season|dry|use|prep)$|journal\.(chapters|lessons|herbs|orders|endings)$)/
+uiKeys.forEach((k) => assert.ok(dynamic.test(k) || code.includes(`'${k}'`), `unused interface text: ${k}`))
+for (const [, k] of code.matchAll(/\bt\('([a-z]\w*\.\w+)'/gi)) assert.ok(uiKeys.includes(k), `missing interface text: ${k}`)
+assert.ok(!/Маура|Нада\b|Maura\b(?!\\b)|\bNada\b(?!\\b)/.test(code.replace(/^.*earned.*$|^.*were called.*$/gm, '')), 'an old name is left')
 // A paragraph with a condition must always have at least one page state in which it shows
 const setFlags = new Set(Object.values(NODES).flatMap((n) => [n.fx, ...(n.choices || []).map((c) => c.fx)]).filter(Boolean).map((f) => f.flag).filter(Boolean))
 Object.entries(NODES).forEach(([id, n]) => n.text.bg.forEach((q) => { if (typeof q === 'object') [q.if, ...(q.ifNot || [])].filter(Boolean).forEach((f) => assert.ok(setFlags.has(f), `${id}: nothing sets "${f}"`)) }))

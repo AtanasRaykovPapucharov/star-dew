@@ -4,7 +4,7 @@
 
 ## Стартиране
 
-Нужен е Node.js 22.22+ или 24.
+Нужен е Node.js 22.22+, 24 или 26.
 
 ```bash
 npm install
@@ -22,9 +22,13 @@ node serve.mjs   # отвори http://localhost:4000
 
 Папката `dist/spa` може да се качи на всеки статичен хостинг, включително в подпапка.
 
+### Vercel
+
+`vercel.json` е готов: Vercel сам пуска `npm ci` и `npm run build`, взема `dist/spa` и кешира файловете в `assets` за една година. Качи проекта в Git и го внеси във Vercel, или пусни `npx vercel` в папката му. Ако проектът е в подпапка на хранилището, посочи я като Root Directory. Пренаписване на адресите не е нужно, защото играта ползва адреси с `#`.
+
 ## Как се играе
 
-- **История:** 14 глави. Нечетните разказва Нада, четните Маура. Има избори, зарове, четири изпитания и три финала.
+- **История:** 14 глави. Нечетните разказва Неда, четните Лаура. Има избори, зарове, четири изпитания и три финала.
 - **Зарове:** 2к6 + ниво на умението + дарба + предмет от раницата. Провалът води по друг път, никога до задънена улица.
 - **Карта:** девет места, които се отварят с историята. Всяко излизане е загадка: познай билката по описание и я набери правилно.
 - **Хербарий:** 20 истински билки, 4 отровни растения и едно измислено.
@@ -92,4 +96,4 @@ c5x: {
 
 ## English
 
-A gamebook about Nada, a 13-year-old Serbian emigrant, and Maura, a herbalist in the invented Swiss town of Oberlicht. Requires Node.js 22.22+ or 24. `npm install`, then `npm run dev`. `npm test` plays the story thousands of times and checks translations, links, saves and that no drawing has loose parts; `npm run check` also builds the game and enforces a size budget. Herb facts come from the three Bulgarian books above; doses are left out on purpose.
+A gamebook about Neda, a 13-year-old Serbian emigrant, and Laura, a herbalist in the invented Swiss town of Oberlicht. Requires Node.js 22.22+, 24 or 26. `npm install`, then `npm run dev`. `npm test` plays the story thousands of times and checks translations, links, saves and that no drawing has loose parts; `npm run check` also builds the game and enforces a size budget. Herb facts come from the three Bulgarian books above; doses are left out on purpose. `vercel.json` is included, so the project deploys to Vercel as it is.

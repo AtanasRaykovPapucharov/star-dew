@@ -94,8 +94,8 @@ const back = () => { game.replayChapter(ask.value); ask.value = null; router.pus
 .jr-big { font-family: var(--read); font-weight: 900; font-size: 3.4rem; line-height: 1; }
 .jr-counts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; dt { color: var(--muted); font-size: .95rem; } dd { margin: 0; font-family: var(--read); font-size: 1.7rem; font-weight: 800; line-height: 1.1; small { font-size: 1rem; color: var(--muted); font-weight: 500; } } }
 .jr-stage { font-family: var(--read); font-size: 1.35rem; font-weight: 700; }
-.meter.love > i { background: var(--nada); }
-.jr-love .ico { color: var(--nada); }
+.meter.love > i { background: var(--neda); }
+.jr-love .ico { color: var(--neda); }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 36px 40px; margin-top: 20px; }
 .skill { header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; } p { margin: 4px 0; } .small { font-size: .92rem; } }
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 8px 0; i { height: 12px; background: var(--card2); overflow: hidden; &.on { background: var(--moss); } b { display: block; height: 100%; background: var(--moss); opacity: .55; } } }
