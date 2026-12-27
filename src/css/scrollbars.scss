@@ -1,0 +1,22 @@
+// Scrollbars belong to the book: a paper groove and a ribbon in the narrator's colour
+// (alpenrose for Nada, gentian blue for Maura) that turns signpost yellow under the hand.
+html, .nice-scroll { --bar: 14px; --bar-gap: 4px; --bar-thumb: var(--pov, var(--maura)); --bar-groove: var(--card2); }
+.dialog, .brew__herbs { --bar: 12px; --bar-gap: 3px; --bar-groove: var(--card); }
+
+::-webkit-scrollbar { width: var(--bar, 14px); height: var(--bar, 14px); }
+::-webkit-scrollbar-track { background: var(--bar-groove); }
+::-webkit-scrollbar-thumb { min-height: 48px; background: var(--bar-thumb); border: var(--bar-gap) solid var(--bar-groove); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sign); border-width: 2px; }
+::-webkit-scrollbar-thumb:active { background: var(--sign-hi); border-width: 2px; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+
+// Firefox has no ::-webkit-scrollbar. Chrome would drop the design above if it saw these, hence the test.
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--pov, var(--maura)) var(--card2); }
+  .dialog, .brew__herbs { scrollbar-color: var(--pov, var(--maura)) var(--card); }
+}
+// Windows high contrast keeps the system scrollbar colours.
+@media (forced-colors: active) { ::-webkit-scrollbar-thumb { background: ButtonText; } ::-webkit-scrollbar-track { background: Canvas; } }
+html { scrollbar-gutter: stable; }
+.dialog, .brew__herbs { overscroll-behavior: contain; }

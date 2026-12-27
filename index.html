@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <title><%= productName %></title>
+    <meta charset="utf-8">
+    <meta name="description" content="<%= productDescription %>">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d4c42">
+    <script>
+      // Paint the right theme and language from the very first frame.
+      try {
+        var s = JSON.parse(localStorage.getItem('zvezdna-rosa.settings')) || {}
+        if (s.dark === true) document.documentElement.dataset.theme = 'dark'
+        if (s.locale === 'en') document.documentElement.lang = 'en'
+      } catch (e) { /* no storage: day theme, Bulgarian */ }
+    </script>
+    <style>html { background: #e6efee } html[data-theme=dark] { background: #10202c }</style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  </head>
+  <body>
+    <!-- quasar:entry-point -->
+  </body>
+</html>

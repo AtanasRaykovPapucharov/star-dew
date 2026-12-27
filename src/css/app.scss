@@ -1,0 +1,87 @@
+@import './fonts.css';
+@import './scene.scss';
+@import './scrollbars.scss';
+
+// Palette: glacier paper, spruce ink, gentian blue (Maura), alpenrose (Nada), hiking-sign yellow, moss.
+:root {
+  color-scheme: light;
+  --paper: #e6efee; --card: #fafcfa; --card2: #dae6e3; --ink: #17302b; --muted: #48605a; --line: #bfd0cb;
+  --nada: #b02653; --maura: #2f4b9b; --sign: #f7c63b; --sign-hi: #ffd95e; --on-sign: #17302b; --moss: #36705d; --bad: #a3273a;
+  --shadow: 0 2px 0 rgb(23 48 43 / .10), 0 8px 18px rgb(23 48 43 / .10);
+  --read: 'Piazzolla Variable', Georgia, serif; --ui: 'Sofia Sans Variable', system-ui, sans-serif;
+  --read-scale: 1;
+}
+:root[data-theme=dark], .body--dark {
+  color-scheme: dark;
+  --paper: #10202c; --card: #182d3a; --card2: #21394a; --ink: #e6eeea; --muted: #a5b9b8; --line: #335062;
+  --nada: #ff9db2; --maura: #a9bcff; --sign: #e8b73a; --sign-hi: #f6cc5c; --moss: #83c8a5; --bad: #ff9a9a;
+  --shadow: 0 2px 0 rgb(0 0 0 / .25), 0 8px 20px rgb(0 0 0 / .28);
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body.body--dark { background: var(--paper); color: var(--ink); }
+.pov-nada, [data-pov=nada] { --pov: var(--nada); }
+.pov-maura, [data-pov=maura] { --pov: var(--maura); }
+html { background: var(--paper); }
+
+h1, h2, h3 { font-family: var(--read); font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
+h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.95rem); }
+h3 { font-size: 1.2rem; line-height: 1.25; }
+p { margin: 0 0 .8em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--maura); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--muted); }
+.bad { color: var(--bad); }
+.good { color: var(--moss); }
+
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; padding: 32px 0 48px; }
+.lead { font-family: var(--read); font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin-top: 8px; }
+
+// Hiking signposts: the one loud element. Every step forward is a yellow board that points on.
+.board {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; text-decoration: none; filter: drop-shadow(0 2px 0 rgb(23 48 43 / .28)); transition: transform .16s ease;
+  > span { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 12px 38px 12px 18px; background: var(--sign); color: var(--on-sign); font-weight: 650; font-size: 1.04rem; line-height: 1.3; clip-path: polygon(6px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+  > span > em { margin-left: auto; font-style: normal; font-weight: 500; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  &:hover:not(:disabled) { transform: translateX(6px); > span { background: var(--sign-hi); } }
+  &:disabled { cursor: default; opacity: .5; }
+  &.inline { display: inline-block; width: auto; }
+}
+.boards { display: grid; gap: 12px; }
+.plain { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; text-decoration: none;
+  &:hover:not(:disabled) { border-color: var(--ink); } &:disabled { opacity: .5; cursor: default; } }
+.sheet { background: var(--card); box-shadow: var(--shadow); border-radius: 3px; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+// Answer cards, shared by quizzes, foraging and trials
+.quiz__opts { display: grid; gap: 10px; width: 100%; &.pics { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); max-width: 560px; } }
+.opt { position: relative; border: 2px solid transparent; padding: 12px 44px 12px 16px; text-align: left; cursor: pointer; min-height: 50px; font-weight: 550; line-height: 1.35;
+  &:hover:not(:disabled) { border-color: var(--ink); }
+  &.pic { padding: 8px; display: grid; justify-items: center; text-align: center; .plate { width: 100%; max-width: 150px; } }
+  &:disabled { cursor: default; }
+  &.is-right { border-color: var(--moss); }
+  &.is-wrong { border-color: var(--bad); }
+  &.is-off { opacity: .55; }
+  &__mark { position: absolute; right: 10px; top: 12px; }
+}
+.tool { min-width: 44px; height: 44px; border: 0; background: transparent; border-radius: 6px; cursor: pointer; font-weight: 700; &:hover { background: var(--card2); } }
+
+// Ribbons: Nada's is a Pirot kilim, Maura's is a paper-cut frieze.
+.ribbon { background-repeat: repeat; background-position: center; }
+.pov-nada .ribbon { background-color: #b02653; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='56'%3E%3Cpath d='M14 2l4 4h-2v4h4V8l6 6-6 6v-2h-4v4h2l-4 4-4-4h2v-4H8v2l-6-6 6-6v2h4V6h-2z' fill='%23fff'/%3E%3Cpath d='M14 10l4 4-4 4-4-4z' fill='%23f0b323'/%3E%3Cpath d='M14 32l10 10-10 10L4 42z' fill='%2317302b'/%3E%3Cpath d='M14 36l6 6-6 6-6-6z' fill='%23f0b323'/%3E%3Cpath d='M14 39.500l2.500 2.500-2.500 2.500-2.500-2.500z' fill='%23fff'/%3E%3Cpath d='M0 26l4 3-4 3zM28 26l-4 3 4 3zM0 54l4 2H0zM28 54l-4 2h4zM0 0h4L0 2zM28 0h-4l4 2z' fill='%23fff'/%3E%3C/svg%3E"); }
+.pov-maura .ribbon { background-color: #2f4b9b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='56'%3E%3Cg fill='%23fff'%3E%3Cpath d='M14 22C4 14 5 6 10 6c2.500 0 4 2 4 4 0-2 1.500-4 4-4 5 0 6 8-4 16z'/%3E%3Cpath d='M13.300 24h1.400v26h-1.400z'/%3E%3Cpath d='M14 34C6 33 3 29 3 25c6 0 10 4 11 9zM14 34c8-1 11-5 11-9-6 0-10 4-11 9zM14 46C7 45 5 42 5 38c5 0 8 3 9 8zM14 46c7-1 9-4 9-8-5 0-8 3-9 8z'/%3E%3Ccircle cx='14' cy='53' r='2'/%3E%3C/g%3E%3Cpath d='M14 16c-3-3-2.500-5.500-1.200-5.500.8 0 1.200.6 1.200 1.300 0-.7.4-1.300 1.200-1.300 1.300 0 1.800 2.500-1.200 5.500z' fill='%232f4b9b'/%3E%3C/svg%3E"); }
+
+// Dialogs and notifications
+.q-dialog__backdrop { background: rgb(10 24 28 / .6) !important; }
+.dialog { background: var(--card); color: var(--ink); width: min(560px, calc(100vw - 24px)); max-width: none !important; max-height: calc(100dvh - 48px); overflow: auto; border-radius: 4px !important; padding: 24px;
+  &.wide { width: min(860px, calc(100vw - 24px)); } }
+.q-notification { background: var(--ink) !important; color: var(--paper) !important; font-weight: 600; border-radius: 4px; }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin: 24px 0;
+  button { background: none; border: 0; padding: 10px 16px; font-weight: 650; cursor: pointer; color: var(--muted); border-bottom: 4px solid transparent; margin-bottom: -2px; min-height: 44px;
+    &[aria-selected=true] { color: var(--ink); border-color: var(--sign); } } }
+.meter { height: 10px; background: var(--card2); border-radius: 2px; overflow: hidden; > i { display: block; height: 100%; background: var(--moss); transition: width .4s ease; } }
+// Long pages: whatever is off screen is neither laid out nor painted.
+.hcard { content-visibility: auto; contain-intrinsic-block-size: auto 290px; }
+.badges li, .road li { content-visibility: auto; contain-intrinsic-block-size: auto 60px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

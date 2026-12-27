@@ -1,0 +1,62 @@
+// Paper colours for the scenes. Light = day, dark = the same place at night.
+.scene, .plate, .teller__pic, .road__pic {
+  --s-shade: rgb(10 35 45 / .12); --s-cast: rgb(10 35 45 / .18); --s-cloud: #ffffff; --s-bark: #6f452b; --s-grass: #5f9348; --s-fern: #3f7d58; --s-curtain: #fdf6e6; --s-trousers: #27404a; --s-boot: #8a4b32; --s-skin2: #dda985; --s-hair2: #7d4d34; --s-grey2: #8f979b; --s-coat2: #235766; --s-shawl2: #5f6a91; --s-apron2: #c3d0e4;
+  --s-ink: #17302b; --s-skin: #f3cda9; --s-hair: #5a3422; --s-grey: #b9bdbc; --s-coat: #2f6f7e; --s-skirt: #2f4b9b; --s-apron: #dfe6f0; --s-shawl: #7b86a8;
+  --s-goat: #f7f3ea; --s-goat2: #cfc8b8; --s-horn: #7b6a52; --s-paper: #fbfcf8; --s-paper2: #e6ece6; --s-glass: #dcebee; --s-string: #7b6a52;
+  --s-sky: #cfe8ee; --s-halo: #fff6cf; --s-sun: #f8d768; --s-star: transparent; --s-snow: #ffffff; --s-snow2: #dcebf1;
+  --s-l1: #aecbd9; --s-l2: #83aebb; --s-l3: #5f9486; --s-l4: #36705d; --s-l5: #1d4c42; --s-pine: #27594c;
+  --s-ground: #7fae64; --s-ground2: #5e9352; --s-path: #cfd9c6; --s-tree: #4c8a4e; --s-tree2: #7fb35e; --s-stem: #3f6b38; --s-moss: #9fb27a;
+  --s-wood: #a8683d; --s-wood2: #744426; --s-roof: #6d7a86; --s-roof2: #a13a3a; --s-plaster: #f2efe4; --s-stone: #9aa7a8; --s-door: #5a3422; --s-shutter: #3d5bb5; --s-smoke: #ffffff;
+  --s-wall: #dcc09a; --s-wall2: #c7a77c; --s-floor: #b98a5c; --s-tile: #8fb7b2; --s-tile2: #6c9b98; --s-lit: #f6d35a;
+  --s-ice1: #e6f6fa; --s-ice2: #a9d6e4; --s-ice3: #6fb0c9; --s-ice4: #cdebf3; --s-ice5: #93c9dc; --s-lichen: #4fd6c4; --s-lake: #1f3f7d; --s-night: #16244a;
+  --s-clinic: #dcebe8; --s-clinic2: #b4cfca;
+  --h-stem: #55803f; --h-stem2: #3b6331; --h-dim: rgb(10 45 30 / .13); --h-lit: rgb(255 255 255 / .28); --h-bark: #84583a; --h-hole: #6b4a1c; --h-moss3: #d8d4b0; --h-leaf: #458050; --h-leaf2: #6b9c55; --h-vein: #c3dcae; --h-white: #fffefa; --h-black: #15131c; --h-cream: #fbf3d4; --h-ground: rgb(23 48 43 / .14); --h-moss: #7c7440; --h-moss2: #5f6b3c;
+  --cut-shadow: rgb(12 32 38 / .32);
+}
+.scene[data-season=winter] { --s-sky: #dbe6ee; --s-halo: #ffffff; --s-sun: #f6e7b0; --s-l1: #bfd0de; --s-l2: #97b2c6; --s-l3: #6b8fa0; --s-l4: #3e6a74; --s-l5: #e9f2f6; --s-ground: #eef5f8; --s-ground2: #d6e5ec; --s-path: #c3d6e0; --s-tree: #9db4bd; --s-tree2: #ffffff; }
+.scene[data-season=spring] { --s-sky: #d3ecea; --s-ground: #93bb67; --s-l4: #4d8a63; --s-l5: #3b7a55; --s-tree: #7fb35e; --s-tree2: #b7d67f; }
+.scene[data-season=autumn] { --s-sky: #f3e1c8; --s-halo: #fbeeca; --s-sun: #ee9f45; --s-l1: #c9bccb; --s-l2: #a58ea6; --s-l3: #b0703f; --s-l4: #7d4a35; --s-l5: #58342e; --s-ground: #c9a24c; --s-ground2: #a87b39; --s-tree: #d98a2b; --s-tree2: #f0b323; }
+.scene[data-season=wonder] { --s-sky: #cfdcf6; --s-halo: #fde9f2; --s-sun: #fbd98a; --s-l1: #a9b4e0; }
+.scene[data-season=night] { --s-sky: #2a3f78; --s-star: #fff4c2; }
+
+.body--dark .scene, .body--dark .plate {
+  --s-shade: rgb(0 8 22 / .24); --s-cast: rgb(0 6 18 / .42); --s-cloud: #3a5288; --s-bark: #4a2e20; --s-grass: #3f6f4c; --s-fern: #2f6b52; --s-curtain: #8a8699; --s-trousers: #14252d; --s-boot: #63341f; --s-skin2: #bd8c69; --s-hair2: #65412d; --s-grey2: #747d84; --s-coat2: #1c5361; --s-shawl2: #515d87; --s-apron2: #8b9bbd;
+  --s-ink: #0b1a1c; --s-skin: #dcae8b; --s-hair: #4c2c1d; --s-grey: #a3abb0; --s-coat: #2c7383; --s-skirt: #3f5fc0; --s-apron: #aab8d4; --s-shawl: #6a77a4; --s-goat: #d9d8d6; --s-goat2: #a5a4a3;
+  --s-paper: #dfe6e2; --s-paper2: #c3cfcb; --s-glass: #6d8b93; --s-string: #a08c6d;
+  --s-sky: #14264a; --s-halo: #3b558f; --s-sun: #f4ecc8; --s-star: #fff4c2; --s-snow: #cfdcec; --s-snow2: #8ea6c4;
+  --s-l1: #30487c; --s-l2: #263c69; --s-l3: #1f3f52; --s-l4: #17323f; --s-l5: #0f242d; --s-pine: #122c34; --s-ground: #2b5346; --s-ground2: #1e4037; --s-path: #56707a; --s-tree: #2c5e4a; --s-tree2: #4b8659; --s-stem: #5f8e55; --s-moss: #5f7a5a;
+  --s-wood: #7a4a2f; --s-wood2: #4c2c1c; --s-roof: #46546a; --s-roof2: #7a2d3b; --s-plaster: #8b96a3; --s-stone: #5b6a78; --s-door: #2f1b12; --s-shutter: #35509f; --s-smoke: #7f93b8;
+  --s-wall: #4a3529; --s-wall2: #382720; --s-floor: #35241c; --s-tile: #3d6a70; --s-tile2: #2e5359; --s-lit: #ffd45c;
+  --s-ice1: #2b5f86; --s-ice2: #1f4a72; --s-ice3: #15365a; --s-ice4: #3f7ba0; --s-ice5: #2f6890; --s-lichen: #62f0da; --s-lake: #0e1f47; --s-night: #0f1a38;
+  --s-clinic: #24434a; --s-clinic2: #1a343a;
+  --h-stem: #79a85c; --h-stem2: #a4c98c; --h-dim: rgb(0 15 12 / .2); --h-lit: rgb(255 255 255 / .2); --h-bark: #a4734e; --h-hole: #53380f; --h-moss3: #e0dcb8; --h-leaf: #569663; --h-leaf2: #7db068; --h-vein: #29543a; --h-white: #f4f6f2; --h-ground: rgb(0 0 0 / .28); --h-moss: #a3985a; --h-moss2: #7f8d52;
+  --cut-shadow: rgb(0 0 0 / .5);
+}
+.body--dark .scene[data-season=winter] { --s-l5: #7f97b8; --s-ground: #8fa6c4; --s-ground2: #6d86a8; --s-path: #5a7396; --s-tree: #46618a; --s-tree2: #cfdcec; }
+.body--dark .scene[data-season=autumn] { --s-sky: #221f42; --s-halo: #5c4066; --s-l1: #453a68; --s-l2: #392f55; --s-l3: #57343a; --s-l4: #40262d; --s-l5: #2b1a22; --s-ground: #6b4c2c; --s-ground2: #4d3621; --s-tree: #9a5a23; --s-tree2: #c98a2f; }
+
+.scene {
+  position: relative; overflow: hidden; background: var(--s-sky); contain: strict;
+  > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cut { filter: drop-shadow(0 3px 3px var(--cut-shadow)); }
+  .smoke { opacity: .6; }
+  .nightfall { opacity: 0; }
+  // Moving layers sit on top and move only with transform and opacity.
+  .live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .flakes { height: 200%; top: auto; bottom: 0; > svg { display: block; width: 100%; height: 50%; } }
+}
+.body--dark .scene .nightfall { opacity: .45; }
+.plate { svg { display: block; width: 100%; height: 100%; } .hcut { filter: drop-shadow(0 1.5px 1px var(--cut-shadow)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .scene .flakes { animation: fall 26s linear infinite; will-change: transform; }
+  .scene .flakes.gale { animation-duration: 9s; }
+  .scene .rise { animation: rise 7s ease-in-out infinite alternate; will-change: transform; }
+  .scene .drift { animation: drift 8s ease-in-out infinite alternate; will-change: transform; }
+  .scene .glow { animation: breathe 4.5s ease-in-out infinite alternate; will-change: opacity; }
+  .scene .flame { animation: breathe .9s ease-in-out infinite alternate; will-change: opacity; }
+}
+// Two copies of the same snow are stacked, so half the height is one seamless loop.
+@keyframes fall { to { transform: translateY(50%); } }
+@keyframes rise { from { transform: translateY(24px); } to { transform: translateY(-34px); } }
+@keyframes drift { from { transform: translate(-14px, -10px); } to { transform: translate(20px, 26px); } }
+@keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
