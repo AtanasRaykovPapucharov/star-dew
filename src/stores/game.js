@@ -3,6 +3,7 @@ import { NODES, CHAPTERS, chapterByN, pickEnding } from '../data/story/index.js'
 import { HERBS, REAL_HERBS, herbById } from '../data/herbs.js'
 import { LESSONS, ORDERS } from '../data/lessons.js'
 import { PERKS, perkById, levelOf, LAURA_SKILLS } from '../data/skills.js'
+import { reportEnding } from '../hub.js'
 
 const KEY = 'zvezdna-rosa.save'
 export const STR_MAX = 10
@@ -138,7 +139,7 @@ export const useGame = defineStore('game', {
       this.node = id
       const n = NODES[id]
       this.applyFx(n.fx, `n:${id}`)
-      if (n.end) { if (!this.done.includes(n.ch)) this.done.push(n.ch); if (!this.endings.includes(n.ending)) this.endings.push(n.ending) }
+      if (n.end) { if (!this.done.includes(n.ch)) this.done.push(n.ch); if (!this.endings.includes(n.ending)) { this.endings.push(n.ending); reportEnding(n.ending) } }
     },
     visibleChoices () { return (this.current?.choices || []).filter((c) => !c.need || this.items.includes(c.need.item)) },
     choiceKey (c) { return `c:${this.node}:${c.t.en}` },

@@ -2,7 +2,7 @@
 import { defineConfig } from '#q-app'
 
 export default defineConfig((ctx) => ({
-  boot: ['i18n'],
+  boot: ['gbh', 'i18n'],
   css: ['app.scss'],
   extras: [],
   build: {
