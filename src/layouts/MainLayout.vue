@@ -3,7 +3,7 @@
     <a class="skip" href="#main" @click.prevent="toMain">{{ t('ui.skip') }}</a>
     <q-header class="top">
       <div class="top__in">
-        <HubBack />
+        <gbh-hub-link></gbh-hub-link>
         <router-link class="brand" :to="{ name: 'home' }" :aria-label="t('app.title') + '. ' + t('nav.home')">
           <img src="favicon.svg" alt="" width="34" height="34"><span>{{ t('app.title') }}</span>
         </router-link>
@@ -35,7 +35,6 @@
 </template>
 
 <script setup>
-import HubBack from '../components/HubBack.vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'

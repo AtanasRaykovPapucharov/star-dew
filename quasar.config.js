@@ -6,6 +6,10 @@ export default defineConfig((ctx) => ({
   css: ['app.scss'],
   extras: [],
   build: {
+    // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+    viteVuePluginOptions: {
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+    },
     vueRouterMode: 'hash',
     // Relative paths, so the built game can be hosted in any sub-folder.
     publicPath: ctx.prod ? './' : '/',
