@@ -13,6 +13,9 @@ import { PLACES, placeById } from '../src/data/places.js'
 import { CUTS, KEEP } from '../src/data/cuts.js'
 import { HERB_ART_IDS } from '../src/art/herbArt.js'
 import { SCENE_IDS } from '../src/art/sceneArt.js'
+import { NOTES } from '../src/data/story/notes.js'
+import { buildRound, metPlants, ROUND, BY_HEART, PLANT_COUNT } from '../src/data/practice.js'
+import { statusOf } from '../src/hub.js'
 import { useGame, restore } from '../src/stores/game.js'
 import bgUi from '../src/i18n/bg/index.js'
 import enUi from '../src/i18n/en/index.js'
@@ -54,6 +57,22 @@ LESSONS.forEach((l) => { quiz(l.quiz, l.id); l.cards.forEach((c) => [c.pic, c.pi
 ORDERS.forEach((o) => { assert.ok(METHODS.some((m) => m.id === o.method)); (o.herbs || []).forEach((h) => assert.ok(herbById[h])) })
 HERBS.forEach((h) => { assert.ok(HERB_ART_IDS.includes(h.id), `no picture: ${h.id}`); h.locs.forEach((l) => assert.ok(placeById[l])); h.src.forEach(([b]) => assert.ok(BOOKS[b])) })
 
+// Every chapter leaves one page behind
+bilingual(NOTES, 'notes'); assert.deepEqual(NOTES.map((n) => n.n), CHAPTERS.map((c) => c.n))
+// Practice: every question has one right answer, no option twice, and never gives the name away
+const all = metPlants({ herbs: Object.fromEntries(REAL_HERBS.map((h) => [h.id, 1])), poisons: Object.fromEntries(HERBS.filter((h) => h.kind === 'poison').map((h) => [h.id, true])) })
+assert.equal(all.length, PLANT_COUNT)
+for (let i = 0; i < 400; i++) {
+  const qs = buildRound(i % 2 ? all : all.slice(0, 3), { [all[0]]: BY_HEART })
+  assert.equal(qs.length, ROUND)
+  qs.forEach((q) => {
+    const [bg, en] = ['bg', 'en'].map((l) => herbById[q.id].name[l].toLowerCase().split(' ').pop())
+    assert.ok(!q.q.bg.toLowerCase().includes(bg) && (q.id === 'icelandmoss' || !q.q.en.toLowerCase().includes(en)), `the question names the plant: ${q.q.bg} | ${q.q.en}`)
+    assert.equal(new Set(q.o.map((o) => o.herb || o.bg)).size, q.o.length)
+    assert.ok((q.o[0].herb || q.o[0].bg) === (q.o[0].herb ? q.id : herbById[q.id].name.bg))
+  })
+}
+
 // Damaged or old saves must still open
 const good = { started: true, node: 'c5a', chapter: 5, done: [1, 2, 3, 4], xp: { observe: 4 }, str: 6 }
 assert.equal(restore(JSON.stringify(good)).node, 'c5a'); assert.equal(restore(good).xp.heart, 2)
@@ -61,6 +80,20 @@ assert.equal(restore(JSON.stringify(good)).node, 'c5a'); assert.equal(restore(go
 // Saves from before version 1.2 hold the heroines' old names inside the reward keys
 assert.deepEqual(Object.keys(restore({ ...good, earned: { 'c:c4b:Ask Nada about Maura': true } }).earned), ['c:c4b:Ask Neda about Laura'])
 assert.deepEqual(restore({ ...good, earned: null }).earned, {})
+// A restart keeps what belongs to the reader; the hub hears the right chapter; an unchanged game is not written again
+{
+  setActivePinia(createPinia()); const g = useGame(); let writes = 0; const box = {}
+  const old = globalThis.localStorage
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; writes++ } } })
+  assert.equal(statusOf(g), null)
+  g.endings = ['path']; g.practise('thyme', true); g.practise('thyme', false); g.practise('nettle', true); g.newGame()
+  assert.deepEqual([g.endings, g.memo.thyme, g.memo.nettle, g.herbCount], [['path'], 0, 1, 0])
+  assert.equal(statusOf(g).label, 'Глава 1: Снегът въздъхва')
+  g.save(); g.save(); assert.equal(writes, 1)
+  box['zvezdna-rosa.save'] = JSON.stringify({ ...JSON.parse(box['zvezdna-rosa.save']), gate: 'c5a', chapter: 4 }); g.reload(); assert.equal(g.gate, 'c5a')
+  g.save(); assert.equal(writes, 1)
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old })
+}
 // Every interface text is used, and every text the code asks for exists in both languages
 const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' && !Array.isArray(v) ? flat(v, `${p}${k}.`) : [p + k]))
 const uiKeys = flat(bgUi); assert.deepEqual(uiKeys, flat(enUi))

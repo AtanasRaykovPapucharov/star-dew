@@ -36,6 +36,7 @@ export const BADGES = [
   { id: 'ten', name: t('Десет страници', 'Ten pages'), about: t('Десет билки в хербария.', 'Ten herbs in the herbarium.') },
   { id: 'all', name: t('Пълен хербарий', 'Full herbarium'), about: t('Всичките двайсет билки.', 'All twenty herbs.') },
   { id: 'scholar', name: t('Ученичка на билото', 'Pupil of the ridge'), about: t('Осем взети урока.', 'All eight lessons passed.') },
+  { id: 'heart', name: t('Знае ги наизуст', 'By heart'), about: t('Всички растения, познати в упражненията.', 'Every plant recognised in practice.') },
   { id: 'healer', name: t('Тенджерата ври', 'The pot is on'), about: t('Пет изпълнени поръчки.', 'Five orders filled.') },
   { id: 'wise', name: t('Знае кога да спре', 'Knows when to stop'), about: t('Прати Уели на лекар вместо чай.', 'Sent Ueli to a doctor instead of brewing tea.') },
   { id: 'stillkar', name: t('Отвъд картата', 'Beyond the map'), about: t('Стигна до Щилкар.', 'Reached Stillkar.') },

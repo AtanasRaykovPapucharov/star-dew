@@ -11,11 +11,11 @@
       <div class="story__col">
         <!-- Title page of the next chapter -->
         <article v-if="game.gate" class="page gatep">
-          <p v-if="ch.n > 1" class="muted">{{ t('story.done', { n: ch.n - 1 }) }}</p>
+          <template v-if="ch.n > 1"><p class="muted">{{ t('story.done', { n: ch.n - 1 }) }}</p><NotePage :n="ch.n - 1" /></template>
           <div class="teller"><span class="teller__pic" v-html="portraitSvg(ch.pov)" /><span>{{ t('story.' + ch.pov) }}</span></div>
           <h1 ref="head" tabindex="-1"><small>{{ t('story.chapter', { n: ch.n }) }}</small>{{ x(ch.title) }}</h1>
           <template v-if="needs.length">
-            <h3>{{ t('story.needs') }}</h3>
+            <h2 class="gatep__needs">{{ t('story.needs') }}</h2>
             <div class="boards">
               <template v-for="n in needs" :key="n.id || n.type">
                 <router-link v-if="n.type === 'lesson'" class="board" :to="{ name: 'lesson', params: { id: n.id } }"><span>{{ t('story.needLesson', { name: x(lesson(n.id).title) }) }}</span></router-link>
@@ -61,13 +61,14 @@
               <p>{{ t('quiz.need', { a: node.trial.pass, b: node.trial.qs.length }) }}</p>
               <button type="button" class="board inline" @click="inTrial = true"><span>{{ t('quiz.begin') }}</span></button>
             </template>
-            <QuizRunner v-else :qs="node.trial.qs" :lens="game.lensOn" @done="game.finishTrial" />
+            <QuizRunner v-else :qs="node.trial.qs" :lens="game.lensOn" @answer="(i, ok) => reportAnswer(`${game.node}-${i + 1}`, ok)" @done="game.finishTrial" />
           </section>
 
           <section v-else-if="node.end" class="theend">
             <h2>{{ t('story.theEnd') }}</h2>
             <p><strong>{{ t('story.endingName', { name: x(ENDINGS.find((e) => e.id === node.ending).title) }) }}</strong></p>
             <p>{{ t('story.endings', { a: game.endings.length }) }}</p>
+            <NotePage :n="node.ch" />
             <router-link class="board inline" :to="{ name: 'journal' }"><span>{{ t('story.toJournal') }}</span></router-link>
           </section>
 
@@ -96,6 +97,8 @@ import { portraitSvg } from '@/art/sceneArt'
 import SceneView from '@/components/SceneView.vue'
 import DicePanel from '@/components/DicePanel.vue'
 import QuizRunner from '@/components/QuizRunner.vue'
+import NotePage from '@/components/NotePage.vue'
+import { reportAnswer } from '@/hub'
 import Ico from '@/components/Ico.vue'
 
 const $q = useQuasar()
@@ -125,7 +128,9 @@ watch(() => [game.node, game.gate], () => {
   nextTick(() => head.value?.focus({ preventScroll: true }))
 })
 watch(() => Object.keys(game.herbs), (now, old) => {
-  now.filter((id) => !old.includes(id)).forEach((id) => $q.notify({ message: t('story.reward', { name: x(herbById[id].name) }), timeout: 3200, position: 'top' }))
+  const added = now.filter((id) => !old.includes(id))
+  if (added.length > 1) return // a saved game came in from another device
+  added.forEach((id) => $q.notify({ message: t('story.reward', { name: x(herbById[id].name) }), timeout: 3200, position: 'top' }))
 })
 </script>
 
@@ -138,7 +143,7 @@ watch(() => Object.keys(game.herbs), (now, old) => {
   @media (max-width: 1023px) { grid-template-columns: minmax(0, 1fr); &__scene { position: relative !important; top: 0; height: 38vh; min-height: 230px; } &__ribbon { height: 28px; } &__col { padding: 22px 18px 40px; } }
 }
 .page { max-width: 640px; margin-inline: auto; display: grid; gap: 24px; h1:focus { outline: none; } }
-.gatep { gap: 20px; align-content: center; min-height: min(560px, 60vh); h1 { font-size: clamp(2.3rem, 1.6rem + 2.8vw, 3.6rem); font-weight: 900; } h1 small { display: block; font-size: 1.15rem; font-weight: 600; color: var(--pov); margin-bottom: 8px; letter-spacing: 0; } p { margin: 0; } @media (max-width: 1023px) { min-height: 0; } }
+.gatep { gap: 20px; &__needs { font-size: 1.2rem; } align-content: center; min-height: min(560px, 60vh); h1 { font-size: clamp(2.3rem, 1.6rem + 2.8vw, 3.6rem); font-weight: 900; } h1 small { display: block; font-size: 1.15rem; font-weight: 600; color: var(--pov); margin-bottom: 8px; letter-spacing: 0; } p { margin: 0; } @media (max-width: 1023px) { min-height: 0; } }
 .teller { display: flex; align-items: center; gap: 14px; line-height: 1.35; strong { color: var(--pov); }
   &__pic { width: 58px; height: 58px; flex: none; border-radius: 50%; overflow: hidden; border: 3px solid var(--pov); svg { display: block; width: 100%; height: 100%; } }
   &__size { margin-left: auto; display: flex; .tool:disabled { opacity: .35; cursor: default; } }

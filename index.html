@@ -15,9 +15,21 @@
         if (s.locale === 'en') document.documentElement.lang = 'en'
       } catch (e) { /* no storage: day theme, Bulgarian */ }
     </script>
-    <style>html { background: #e6efee } html[data-theme=dark] { background: #10202c }</style>
+    <style>html { background: #e6efee } html[data-theme=dark] { background: #10202c }
+      /* Until the game is ready: the flower breathes, but only if the wait is noticeable. */
+      #q-app:empty::before { content: ""; position: fixed; inset: 0; background: url(favicon.svg) center / 76px no-repeat; opacity: 0; animation: wait 1.8s ease-in-out .5s infinite alternate }
+      @keyframes wait { from { opacity: .15 } to { opacity: .9 } }
+      @media (prefers-reduced-motion: reduce) { #q-app:empty::before { animation: none; opacity: .5 } }</style>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-      <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/stardew/ -->
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Звездна роса">
+    <meta property="og:description" content="Книга-игра за Неда, Лаура и билките на билото">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/stardew/ -->
     <link rel="canonical" href="https://gamebookhub.com/stardew/" />
     <meta property="og:url" content="https://gamebookhub.com/stardew/" />
     <meta property="og:image" content="https://gamebookhub.com/og/star-dew.jpg" />
@@ -34,7 +46,8 @@
       })()
     </script>
     <!-- Game Book Hub: бутонът с логото на хъба (<gbh-hub-link>) -->
-    <script src="https://gamebookhub.com/embed/hub-link.js" defer></script>
+    <!-- async: ако хъбът се бави, играта не го чака -->
+    <script src="https://gamebookhub.com/embed/hub-link.js" async></script>
   </head>
   <body>
     <!-- quasar:entry-point -->

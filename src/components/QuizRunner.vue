@@ -4,7 +4,8 @@
       <i v-for="(q, k) in qs" :key="k" :class="marks[k]" />
     </div>
     <p class="muted quiz__n">{{ t('quiz.check', { a: i + 1, b: qs.length }) }}</p>
-    <h3 ref="head" tabindex="-1" class="quiz__q">{{ x(q.q) }}</h3>
+    <h2 ref="head" tabindex="-1" class="quiz__q">{{ x(q.q) }}</h2>
+    <div v-if="q.pic" class="quiz__pic sheet"><HerbPlate :id="q.pic" /><span class="sr">{{ x(herbById[q.pic].look) }}</span></div>
 
     <div class="quiz__opts" :class="{ pics: hasPics }">
       <button v-for="o in opts" :key="o.i" type="button" class="opt sheet" :class="[{ pic: o.v.herb }, picked !== null && (o.i === q.a ? 'is-right' : o.i === picked ? 'is-wrong' : 'is-off')]" :disabled="picked !== null" @click="pick(o.i)">
@@ -34,7 +35,7 @@ import HerbPlate from './HerbPlate.vue'
 import Ico from './Ico.vue'
 
 const props = defineProps({ qs: { type: Array, required: true }, lens: Boolean })
-const emit = defineEmits(['done'])
+const emit = defineEmits(['answer', 'done'])
 const { t, x } = useText()
 
 const i = ref(0)
@@ -54,7 +55,7 @@ const deal = () => {
 const opts = ref(deal())
 const hinted = computed(() => opts.value.length < q.value.o.length)
 
-function pick (k) { picked.value = k; marks.value[i.value] = k === q.value.a ? 'ok' : 'no' }
+function pick (k) { picked.value = k; marks.value[i.value] = k === q.value.a ? 'ok' : 'no'; emit('answer', i.value, k === q.value.a) }
 function next () {
   if (i.value + 1 >= props.qs.length) return emit('done', marks.value.filter((m) => m === 'ok').length)
   i.value++
@@ -68,7 +69,8 @@ function next () {
 .quiz { display: grid; gap: 14px; justify-items: start; > * { max-width: 100%; }
   &__bar { display: flex; gap: 6px; width: 100%; i { flex: 1; height: 6px; background: var(--card2); &.ok { background: var(--moss); } &.no { background: var(--bad); } } }
   &__n { margin: 0; font-size: .92rem; }
-  &__q { font-size: 1.3rem; outline: none; }
+  &__q { font-size: 1.3rem; line-height: 1.25; outline: none; }
+  &__pic { width: min(230px, 44vw); padding: 10px; }
   &__why { margin: 0; }
 }
 </style>

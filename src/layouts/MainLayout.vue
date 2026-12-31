@@ -3,7 +3,7 @@
     <a class="skip" href="#main" @click.prevent="toMain">{{ t('ui.skip') }}</a>
     <q-header class="top">
       <div class="top__in">
-        <gbh-hub-link></gbh-hub-link>
+        <gbh-hub-link :lang="settings.locale" />
         <router-link class="brand" :to="{ name: 'home' }" :aria-label="t('app.title') + '. ' + t('nav.home')">
           <img src="favicon.svg" alt="" width="34" height="34"><span>{{ t('app.title') }}</span>
         </router-link>
@@ -61,6 +61,7 @@ const toMain = () => document.getElementById('main')?.focus()
   &__in { display: flex; align-items: center; gap: 20px; height: 60px; padding: 0 20px; }
   &__right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 }
+gbh-hub-link { flex: none; &:not(:defined) { width: 34px; height: 34px; } }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--read); font-weight: 800; font-size: 1.22rem; white-space: nowrap; img { border-radius: 8px; } }
 .nav { display: flex; gap: 4px; margin-left: 12px; align-self: stretch;
   a { display: flex; align-items: center; padding: 4px 14px 0; text-decoration: none; font-weight: 600; border-bottom: 4px solid transparent; color: var(--muted); &:hover { color: var(--ink); } &.on { color: var(--ink); border-color: var(--sign); } } }

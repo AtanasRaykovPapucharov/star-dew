@@ -45,6 +45,12 @@
       </ol>
     </section>
 
+    <section v-if="notes.length">
+      <h2>{{ t('journal.notes') }}</h2>
+      <p class="muted">{{ t('journal.notesLead') }}</p>
+      <div class="notes"><NotePage v-for="c in notes" :key="c.n" :n="c.n" /></div>
+    </section>
+
     <section>
       <h2>{{ t('journal.badges') }}</h2>
       <ul class="badges">
@@ -70,6 +76,7 @@ import { REAL_HERBS } from '@/data/herbs'
 import { CHAPTERS, NODES } from '@/data/story'
 import { portraitSvg } from '@/art/sceneArt'
 import BadgeStar from '@/components/BadgeStar.vue'
+import NotePage from '@/components/NotePage.vue'
 import Ico from '@/components/Ico.vue'
 
 const router = useRouter()
@@ -84,6 +91,7 @@ const part = (id) => { const l = game.level(id); return ((game.xp[id] - LEVELS[l
 const nowCh = computed(() => NODES[game.gate || game.node]?.ch)
 const finished = computed(() => !game.gate && !!game.current?.end)
 const reached = computed(() => CHAPTERS.filter((c) => game.snaps[c.n] || game.done.includes(c.n) || c.n === nowCh.value))
+const notes = computed(() => CHAPTERS.filter((c) => game.done.includes(c.n)))
 const ask = ref(null)
 const back = () => { game.replayChapter(ask.value); ask.value = null; router.push({ name: 'story' }) }
 </script>
@@ -101,5 +109,6 @@ const back = () => { game.replayChapter(ask.value); ask.value = null; router.pus
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 8px 0; i { height: 12px; background: var(--card2); overflow: hidden; &.on { background: var(--moss); } b { display: block; height: 100%; background: var(--moss); opacity: .55; } } }
 .perk { display: flex; flex-wrap: wrap; gap: 6px 14px; > div { flex: 1 1 150px; min-width: 0; } justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.35; &__state { flex: none; font-weight: 600; font-size: .95rem; } .plain { flex: none; } }
 .road { list-style: none; padding: 0; margin: 16px 0 0; max-width: 760px; li { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); line-height: 1.3; > :last-child:not(div) { margin-left: auto; } } &__pic { width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--pov); --s-l1: #bfe0dc; --s-l2: #cdd8f4; --s-skin: #f3cda9; --s-hair: #5a3422; --s-grey: #b9bdbc; --s-coat: #2f6f7e; --s-shawl: #7b86a8; --s-ink: #17302b; svg { display: block; } } &__now { font-weight: 650; } }
+.notes { columns: 2; column-gap: 28px; margin-top: 18px; .note { max-width: none; margin-bottom: 22px; break-inside: avoid; } @media (max-width: 760px) { columns: 1; } }
 .badges { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; li { display: grid; gap: 2px; justify-items: start; align-content: start; line-height: 1.3; &:not(.on) strong { color: var(--muted); } } }
 </style>

@@ -16,7 +16,7 @@
         <button type="button" class="board inline" @click="mode = 'quiz'"><span>{{ t('learn.quiz') }}</span></button>
       </template>
 
-      <div v-else-if="mode === 'quiz'" class="lesson__quiz"><QuizRunner :key="tries" :qs="l.quiz" @done="done" /></div>
+      <div v-else-if="mode === 'quiz'" class="lesson__quiz"><QuizRunner :key="tries" :qs="l.quiz" @answer="(i, ok) => reportAnswer(`${l.id}-${i + 1}`, ok)" @done="done" /></div>
 
       <div v-else class="lesson__quiz" role="status">
         <template v-if="score >= 2">
@@ -42,6 +42,7 @@ import { useText } from '@/composables/useText'
 import { LESSONS } from '@/data/lessons'
 import { SKILLS } from '@/data/skills'
 import { herbById } from '@/data/herbs'
+import { reportAnswer } from '@/hub'
 import HerbPlate from '@/components/HerbPlate.vue'
 import QuizRunner from '@/components/QuizRunner.vue'
 import Ico from '@/components/Ico.vue'

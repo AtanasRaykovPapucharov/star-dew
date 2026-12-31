@@ -2,10 +2,11 @@ import { defineStore } from 'pinia'
 import { NODES, CHAPTERS, chapterByN, pickEnding } from '../data/story/index.js'
 import { HERBS, REAL_HERBS, herbById } from '../data/herbs.js'
 import { LESSONS, ORDERS } from '../data/lessons.js'
+import { BY_HEART, PLANT_COUNT } from '../data/practice.js'
 import { PERKS, perkById, levelOf, LAURA_SKILLS } from '../data/skills.js'
 import { reportEnding } from '../hub.js'
 
-const KEY = 'zvezdna-rosa.save'
+export const SAVE_KEY = 'zvezdna-rosa.save'
 export const STR_MAX = 10
 
 const fresh = () => ({
@@ -29,7 +30,8 @@ const fresh = () => ({
   endings: [],
   earned: {},            // keys of rewards already paid, so replaying never pays twice
   snaps: {},             // chapter -> state at its first page
-  restedIn: 0
+  restedIn: 0,
+  memo: {}               // id -> 0..3, how well the plant is known from practice
 })
 
 /** Merges a saved game over a fresh one and drops anything this version does not know. */
@@ -51,7 +53,7 @@ export function restore (raw) {
   if (base.started && !base.node && !base.gate) base.gate = (chapterByN[base.chapter] || CHAPTERS[0]).start
   return base
 }
-const read = () => { try { return restore(localStorage.getItem(KEY)) } catch { return fresh() } }
+const read = () => { try { return restore(localStorage.getItem(SAVE_KEY)) } catch { return fresh() } }
 
 export const useGame = defineStore('game', {
   state: read,
@@ -83,9 +85,19 @@ export const useGame = defineStore('game', {
   },
 
   actions: {
-    save () { try { localStorage.setItem(KEY, JSON.stringify(this.$state)) } catch { /* private mode */ } },
+    /** Writes only real changes: the hub takes every write for new progress. */
+    save () {
+      const now = JSON.stringify(this.$state)
+      try { if (localStorage.getItem(SAVE_KEY) !== now) localStorage.setItem(SAVE_KEY, now) } catch { /* private mode */ }
+    },
+    /** Takes over the saved game when another tab or device has moved on. */
+    reload () {
+      const s = read()
+      if (JSON.stringify(s) !== JSON.stringify(this.$state)) this.$patch((now) => { Object.assign(now, s) })
+    },
 
-    newGame () { this.$patch((s) => { Object.assign(s, fresh(), { started: true, gate: 'c1a' }) }) },
+    /** Endings found and plants learned by heart belong to the reader, so they outlive a restart. */
+    newGame () { this.$patch((s) => { Object.assign(s, fresh(), { started: true, gate: 'c1a', endings: s.endings, memo: s.memo }) }) },
 
     // ── Rewards ──────────────────────────────────────────
     badge (id) { if (!this.badges.includes(id)) this.badges.push(id) },
@@ -204,6 +216,11 @@ export const useGame = defineStore('game', {
       if (id === 'twins') ['hellebore', 'belladonna', 'autumncrocus', 'foxglove'].forEach((p) => { this.poisons[p] = true })
       if (this.lessonCount >= LESSONS.length) this.badge('scholar')
       return true
+    },
+    /** One answer in practice: a plant climbs a step towards being known by heart, or slips back. */
+    practise (id, right) {
+      this.memo[id] = Math.max(0, Math.min(BY_HEART, (this.memo[id] || 0) + (right ? 1 : -1)))
+      if (Object.values(this.memo).filter((n) => n >= BY_HEART).length >= PLANT_COUNT) this.badge('heart')
     },
     buyPerk (id) {
       const p = perkById[id]
